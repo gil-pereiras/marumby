@@ -1,0 +1,282 @@
+[
+  {
+    "id": "conjunto-marumbi",
+    "foto": "../assets/fotos/conjunto-marumbi.jpg",
+    "legenda": "Conjunto Marumbi, Morretes/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Montanhas"
+  },
+  {
+    "id": "basico-de-escalada-2008",
+    "foto": "../assets/fotos/basico-de-escalada-2008.jpg",
+    "legenda": "Curso de Escalada em Rocha Básico, julho de 2008",
+    "credito": "Arquivo Marumby",
+    "categoria": "Escalada"
+  },
+  {
+    "id": "glaciar-cerro-tronador",
+    "foto": "../assets/fotos/glaciar-cerro-tronador.jpg",
+    "legenda": "Capacitação em deslocamento em glaciar e escalada em gelo, Cerro Tronador, Bariloche, Argentina",
+    "credito": "Carmen G. F. Sotelo",
+    "categoria": "Expedições"
+  },
+  {
+    "id": "pico-parana",
+    "foto": "../assets/fotos/pico-parana.jpg",
+    "legenda": "Pico Paraná",
+    "credito": "Arquivo Marumby",
+    "categoria": "Montanhas"
+  },
+  {
+    "id": "rapel-pedra-do-almoco",
+    "foto": "../assets/fotos/rapel-pedra-do-almoco.jpg",
+    "legenda": "Curso básico de escalada na Pedra do Almoço, Morro do Anhangava",
+    "credito": "Arquivo Marumby",
+    "categoria": "Escalada"
+  },
+  {
+    "id": "treinamento-anhangava",
+    "foto": "../assets/fotos/treinamento-anhangava.jpg",
+    "legenda": "Treinamento da Marumby no Anhangava, Quatro Barras/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Resgate e trabalho"
+  },
+  {
+    "id": "orquidea-sofronites",
+    "foto": "../assets/fotos/orquidea-sofronites.jpg",
+    "legenda": "Orquídea Sofronites, Quatro Barras/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Natureza e vivências"
+  },
+  {
+    "id": "via-terra-de-malboro",
+    "foto": "../assets/fotos/via-terra-de-malboro.jpg",
+    "legenda": "Via Terra de Malboro, Marumbi",
+    "credito": "Arquivo Marumby",
+    "categoria": "Escalada"
+  },
+  {
+    "id": "nascer-do-sol-anhangava",
+    "foto": "../assets/fotos/nascer-do-sol-anhangava.jpg",
+    "legenda": "Nascer do sol no Anhangava, Quatro Barras/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Montanhas"
+  },
+  {
+    "id": "resgate-parque-iguacu",
+    "foto": "../assets/fotos/resgate-parque-iguacu.jpg",
+    "legenda": "Capacitação de Resgate em Ambiente Vertical, Parque Nacional do Iguaçu",
+    "credito": "Arquivo Marumby",
+    "categoria": "Resgate e trabalho"
+  },
+  {
+    "id": "acampamento-mckinley-1996",
+    "foto": "../assets/fotos/acampamento-mckinley-1996.jpg",
+    "legenda": "Acampamento Dead Valley, McKinley, maio de 1996",
+    "credito": "Arquivo Nativo",
+    "categoria": "Expedições"
+  },
+  {
+    "id": "via-monica",
+    "foto": "../assets/fotos/via-monica.jpg",
+    "legenda": "Via Mônica, Anhangava",
+    "credito": "Arquivo Marumby",
+    "categoria": "Escalada"
+  },
+  {
+    "id": "olimpo",
+    "foto": "../assets/fotos/olimpo.jpg",
+    "legenda": "Olimpo, Conjunto Marumbi, Morretes/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Montanhas"
+  },
+  {
+    "id": "trabalho-em-arvore",
+    "foto": "../assets/fotos/trabalho-em-arvore.jpg",
+    "legenda": "Trabalho em árvore para a Copel, Usina Salto Caxias/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Resgate e trabalho"
+  },
+  {
+    "id": "curso-de-condutores",
+    "foto": "../assets/fotos/curso-de-condutores.jpg",
+    "legenda": "Curso de condutores, Morretes/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Natureza e vivências"
+  },
+  {
+    "id": "aguja-campanille",
+    "foto": "../assets/fotos/aguja-campanille.jpg",
+    "legenda": "Aguja Campanille, Cerro Catedral, Bariloche, Argentina",
+    "credito": "Arquivo Marumby",
+    "categoria": "Expedições"
+  },
+  {
+    "id": "branco-no-preto",
+    "foto": "../assets/fotos/branco-no-preto.jpg",
+    "legenda": "Via Branco no Preto, Anhangava, Quatro Barras/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Escalada"
+  },
+  {
+    "id": "pico-parana-aereo",
+    "foto": "../assets/fotos/pico-parana-aereo.jpg",
+    "legenda": "Pico Paraná, Campina Grande do Sul/PR",
+    "credito": "Alan M. Yokio, Projeto Altomontana, 2005",
+    "categoria": "Montanhas"
+  },
+  {
+    "id": "paare-campo-base",
+    "foto": "../assets/fotos/paare-campo-base.jpg",
+    "legenda": "PAARE em Curitiba/PR, Ginásio Campo Base",
+    "credito": "Arquivo Marumby",
+    "categoria": "Resgate e trabalho"
+  },
+  {
+    "id": "serra-do-marumbi",
+    "foto": "../assets/fotos/serra-do-marumbi.jpg",
+    "legenda": "Serra do Marumbi vista do Anhangava",
+    "credito": "Arquivo Marumby",
+    "categoria": "Montanhas"
+  },
+  {
+    "id": "cerro-catedral-neve",
+    "foto": "../assets/fotos/cerro-catedral-neve.jpg",
+    "legenda": "Cerro Catedral, Bariloche, Argentina",
+    "credito": "Lineu Filho",
+    "categoria": "Expedições"
+  },
+  {
+    "id": "basico-anhangava",
+    "foto": "../assets/fotos/basico-anhangava.jpg",
+    "legenda": "Capacitação em Escalada em Rocha, nível básico, Anhangava, Quatro Barras/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Escalada"
+  },
+  {
+    "id": "perereca-no-quintal",
+    "foto": "../assets/fotos/perereca-no-quintal.jpg",
+    "legenda": "No quintal, Quatro Barras/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Natureza e vivências"
+  },
+  {
+    "id": "salinas-tres-picos",
+    "foto": "../assets/fotos/salinas-tres-picos.jpg",
+    "legenda": "Salinas, Três Picos, Friburgo/RJ",
+    "credito": "Arquivo Marumby",
+    "categoria": "Montanhas"
+  },
+  {
+    "id": "paare-paraiba-2012",
+    "foto": "../assets/fotos/paare-paraiba-2012.jpg",
+    "legenda": "PAARE na Paraíba, julho de 2012",
+    "credito": "Arquivo Marumby",
+    "categoria": "Resgate e trabalho"
+  },
+  {
+    "id": "silhuetas",
+    "foto": "../assets/fotos/silhuetas.jpg",
+    "legenda": "Silhuetas ao entardecer",
+    "credito": "Arquivo Marumby",
+    "categoria": "Natureza e vivências"
+  },
+  {
+    "id": "fissura-de-mao",
+    "foto": "../assets/fotos/fissura-de-mao.jpg",
+    "legenda": "Via Fissura de Mão, Anhangava",
+    "credito": "Arquivo Marumby",
+    "categoria": "Escalada"
+  },
+  {
+    "id": "anhangava-neblina",
+    "foto": "../assets/fotos/anhangava-neblina.jpg",
+    "legenda": "Anhangava, Quatro Barras/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Montanhas"
+  },
+  {
+    "id": "pico-menor",
+    "foto": "../assets/fotos/pico-menor.jpg",
+    "legenda": "Pico Menor, Três Picos, Friburgo/RJ",
+    "credito": "Arquivo Marumby",
+    "categoria": "Escalada"
+  },
+  {
+    "id": "diagnostico-arboricola",
+    "foto": "../assets/fotos/diagnostico-arboricola.jpg",
+    "legenda": "Diagnóstico arborícola, Clube Santa Mônica, Colombo/PR",
+    "credito": "André T. Cavassani",
+    "categoria": "Resgate e trabalho"
+  },
+  {
+    "id": "cerro-catedral-acampamento",
+    "foto": "../assets/fotos/cerro-catedral-acampamento.jpg",
+    "legenda": "Cerro Catedral, Bariloche, Argentina",
+    "credito": "Arquivo Alexandre Lorenzetto",
+    "categoria": "Expedições"
+  },
+  {
+    "id": "deus-e-o-diabo",
+    "foto": "../assets/fotos/deus-e-o-diabo.jpg",
+    "legenda": "Via Deus e o Diabo, Ferraria, Campina Grande do Sul/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Escalada"
+  },
+  {
+    "id": "plantio-de-arvores",
+    "foto": "../assets/fotos/plantio-de-arvores.jpg",
+    "legenda": "Plantio de árvores, Quatro Barras/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Natureza e vivências"
+  },
+  {
+    "id": "fissura-de-mao-2018",
+    "foto": "../assets/fotos/fissura-de-mao-2018.jpg",
+    "legenda": "Via Fissura de Mão, Pedra do Almoço, Anhangava, abril de 2018",
+    "credito": "Fernando Nakamura",
+    "categoria": "Escalada"
+  },
+  {
+    "id": "pico-parana-entardecer",
+    "foto": "../assets/fotos/pico-parana-entardecer.jpg",
+    "legenda": "Pico Paraná, Campina Grande do Sul/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Montanhas"
+  },
+  {
+    "id": "setor-zen-tibagi",
+    "foto": "../assets/fotos/setor-zen-tibagi.jpg",
+    "legenda": "Setor Zen, Tibagi/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Escalada"
+  },
+  {
+    "id": "orquidea-zigopetalum",
+    "foto": "../assets/fotos/orquidea-zigopetalum.jpg",
+    "legenda": "Orquídea Zigopetalum, Anhangava, Quatro Barras/PR",
+    "credito": "Arquivo Marumby",
+    "categoria": "Natureza e vivências"
+  },
+  {
+    "id": "marumbi-visto-do-anhangava",
+    "foto": "../assets/fotos/marumbi-visto-do-anhangava.jpg",
+    "legenda": "Nascer do sol no Anhangava com vista para o Marumbi",
+    "credito": "Arquivo Marumby",
+    "categoria": "Montanhas"
+  },
+  {
+    "id": "forno-de-ceramica",
+    "foto": "../assets/fotos/forno-de-ceramica.jpg",
+    "legenda": "Curso de cerâmica básica, Quatro Barras/PR",
+    "credito": "Simone G. Rodrigues",
+    "categoria": "Natureza e vivências"
+  },
+  {
+    "id": "arvores-do-portal",
+    "foto": "../assets/fotos/arvores-do-portal.jpg",
+    "legenda": "Árvores do portal, Anhangava, Quatro Barras/PR",
+    "credito": "Arquivo Nativo",
+    "categoria": "Natureza e vivências"
+  }
+]

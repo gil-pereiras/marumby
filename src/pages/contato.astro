@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, whats } from '../lib/site';
+const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rua Argemiro F. da Cruz, 540, Borda do Campo, Quatro Barras, PR')}`;
+const assuntos = ['Atividade ou curso', 'Turma para o meu grupo', 'Consultoria', 'Palestra', 'Imprensa ou parceria', 'Outro assunto'];
+---
+
+<Base titulo="Contato" descricao="Fale com a Marumby Montanhismo pelo WhatsApp, por e-mail ou na Borda do Campo, em Quatro Barras, Paraná.">
+  <header class="topo sol"><div class="miolo">
+    <h1>Fale com a Marumby</h1>
+    <p class="lide">Conte o que você quer fazer, quantas pessoas vão e se alguém já tem experiência. Isso ajuda a indicar a atividade certa.</p>
+  </div></header>
+  <section class="faixa"><div class="miolo dois">
+    <form id="contato" data-fone={site.whatsapp} data-email={site.email}>
+      <label class="campo">Nome<input id="c-nome" name="nome" autocomplete="name" required /></label>
+      <label class="campo">Empresa, se houver<input id="c-empresa" name="empresa" autocomplete="organization" /></label>
+      <label class="campo">Cidade<input id="c-cidade" name="cidade" autocomplete="address-level2" /></label>
+      <label class="campo">Assunto<select id="c-assunto" name="assunto">{assuntos.map((a) => <option>{a}</option>)}</select></label>
+      <label class="campo toda">Mensagem<textarea id="c-mensagem" name="mensagem" required></textarea></label>
+      <div class="botoes toda">
+        <button class="botao" type="submit" value="whatsapp">Enviar pelo WhatsApp</button>
+        <button class="botao vazado" type="submit" value="email">Enviar por e-mail</button>
+      </div>
+      <p class="toda">A mensagem abre no seu aplicativo para você conferir e enviar. O site não guarda seus dados.</p>
+    </form>
+    <dl>
+      <div><dt>WhatsApp e telefone</dt><dd><a href={whats()} target="_blank" rel="noopener">{site.telefone}</a>, com Nativo</dd></div>
+      <div><dt>E-mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      <div><dt>Endereço</dt><dd>Rua Argemiro F. da Cruz, 540<br />Borda do Campo, Quatro Barras/PR<br />CEP 83420-000<br /><a href={mapa} target="_blank" rel="noopener">Abrir no mapa</a></dd></div>
+      <div><dt>Redes</dt><dd><a href={site.instagram} target="_blank" rel="noopener">Instagram</a> e <a href={site.facebook} target="_blank" rel="noopener">Facebook</a></dd></div>
+      <div><dt>Registros</dt><dd>CNPJ {site.cnpj}<br />CADASTUR {site.cadastur}</dd></div>
+    </dl>
+  </div></section>
+</Base>
+
+<script>
+  const form = document.getElementById('contato') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const campo = (n: string) => String(d.get(n) ?? '').trim();
+    const quem = [campo('nome'), campo('empresa'), campo('cidade')].filter(Boolean).join(', ');
+    const assunto = campo('assunto');
+    const porEmail = (e.submitter as HTMLButtonElement | null)?.value === 'email';
+    location.href = porEmail
+      ? `mailto:${form.dataset.email}?subject=${encodeURIComponent(`Site: ${assunto}`)}&body=${encodeURIComponent(`${campo('mensagem')}\r\n\r\n${quem}`)}`
+      : `https://wa.me/${form.dataset.fone}?text=${encodeURIComponent(`Olá! Sou ${quem}.\nAssunto: ${assunto}\n\n${campo('mensagem')}`)}`;
+  });
+</script>
+
+<style>
+  .dois { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px 80px; align-items: start; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .toda { grid-column: 1 / -1; } form p { font-size: 1rem; }
+  dl { margin: 0; } dl div { padding: 16px 0; border-top: 1px solid var(--linha); } dt { font-weight: 700; color: var(--mata); } dd { margin: 0; }
+  @media (max-width: 860px) { .dois { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { form { grid-template-columns: 1fr; } }
+</style>

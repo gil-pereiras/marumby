@@ -1,0 +1,51 @@
+---
+import Marca from './Marca.astro';
+import { menu } from '../lib/site';
+const aqui = Astro.url.pathname;
+---
+
+<header class="cabeca">
+  <a class="logo" href="/" aria-label="Marumby Montanhismo, página inicial"><Marca /></a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="rotulo">Menu</span>
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 17h18" /></svg>
+  </button>
+  <nav id="menu" aria-label="Principal">
+    {menu.map((m) => <a href={m.href} aria-current={aqui.startsWith(m.href) ? 'page' : undefined}>{m.texto}</a>)}
+    <a class="botao" href="/contato/">Fale com a Marumby</a>
+  </nav>
+</header>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('.abre')!;
+  const abre = (sim: boolean) => {
+    botao.setAttribute('aria-expanded', String(sim));
+    document.body.classList.toggle('menu-aberto', sim);
+    botao.querySelector('.rotulo')!.textContent = sim ? 'Fechar' : 'Menu';
+    botao.querySelector('path')!.setAttribute('d', sim ? 'M5 5l14 14M19 5L5 19' : 'M3 7h18M3 17h18');
+  };
+  botao.addEventListener('click', () => abre(botao.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-aberto')) { abre(false); botao.focus(); }
+  });
+  matchMedia('(min-width: 1001px)').addEventListener('change', () => abre(false));
+</script>
+
+<style>
+  .cabeca { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px var(--lado); background: #fff; }
+  .logo { display: block; border-radius: 4px; }
+  nav { display: flex; align-items: center; gap: clamp(14px, 1.9vw, 30px); }
+  nav a:not(.botao) { padding: 10px 0; color: var(--noite); font-weight: 700; text-decoration: none; border-bottom: 3px solid transparent; }
+  nav a:not(.botao):hover, nav a[aria-current] { border-color: var(--sol); }
+  nav .botao { min-height: 46px; }
+  .abre { display: none; align-items: center; gap: 10px; min-height: 46px; padding: 6px 14px; border: 2px solid var(--noite); border-radius: 6px; background: #fff; color: var(--noite); font-weight: 700; cursor: pointer; }
+  @media (max-width: 1000px) {
+    .abre { display: inline-flex; }
+    nav { position: fixed; inset: 0; top: 71px; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px var(--lado) 32px; background: var(--sol); overflow-y: auto; }
+    :global(.menu-aberto) { overflow: hidden; }
+    :global(.menu-aberto) nav { display: flex; }
+    nav a:not(.botao) { padding: 15px 0; border-bottom: 1px solid #2a2a6c40; font: 400 1.9rem/1.1 var(--titulo); }
+    nav .botao { margin-top: 24px; }
+  }
+  @media (max-width: 380px) { .rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+</style>

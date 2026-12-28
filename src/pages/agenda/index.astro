@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListaAgenda from '../../components/ListaAgenda.astro';
+import PedirData from '../../components/PedirData.astro';
+import { proximas } from '../../lib/agenda';
+import { site } from '../../lib/site';
+const turmas = await proximas();
+const ritmos = [
+  ['Dia de Montanha e Dia de Escalada', 'Na data que você combinar, às 8h30', '/atividades/?formato=dia'],
+  ['Iniciação ao Montanhismo e Escalada em Rocha Básico', '2 dias de teoria e 2 de prática, ou 4 noites e 2 dias', '/atividades/?perfil=iniciante'],
+  ['Aperfeiçoamento em Escalada em Rocha', 'A partir de 2 dias, com 1 ou 2 alunos', '/atividades/aperfeicoamento-em-escalada/'],
+  ['Glaciar e Escalada em Gelo, em Bariloche', 'Todo ano no verão, geralmente em fevereiro', '/atividades/glaciar-e-escalada-em-gelo/'],
+  ['Cursos para condutores e corporações', 'Calendário definido com a organização', '/atividades/?perfil=corporacao'],
+];
+---
+
+<Base titulo="Agenda" descricao="Próximas turmas, dias de montanha e cursos da Marumby. Escolha uma data ou peça a sua.">
+  <header class="topo sol"><div class="miolo">
+    <h1>Agenda</h1>
+    <p class="lide">Entre em uma turma ou monte a sua: com o grupo formado, a data é sua.</p>
+  </div></header>
+  {turmas.length > 0 && <section class="faixa"><div class="miolo"><h2 class="t">Próximas turmas</h2><ListaAgenda itens={turmas} /></div></section>}
+  <section class="faixa">
+    <div class="miolo dois">
+      <div>
+        <h2 class="t">Quando acontece</h2>
+        <ul>{ritmos.map(([a, b, l]) => <li><a href={l}><h3>{a}</h3><p>{b}</p></a></li>)}</ul>
+        <p class="nota">Turmas avulsas também são divulgadas no <a href={`${site.facebook}/events/`} target="_blank" rel="noopener">Facebook</a> e no <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>.</p>
+      </div>
+      <div class="caixa" id="pedir"><h2>Peça uma data</h2><PedirData /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .t { margin-bottom: 24px; }
+  .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; align-items: start; }
+  li a { display: grid; gap: 4px; padding: 18px 0; border-top: 1px solid var(--linha); text-decoration: none; }
+  li a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+  .nota { padding-top: 18px; border-top: 1px solid var(--linha); }
+  .caixa { display: grid; gap: 24px; padding: clamp(22px, 3vw, 40px); background: var(--bruma); border-radius: 6px; }
+  @media (max-width: 900px) { .dois { grid-template-columns: 1fr; } }
+</style>

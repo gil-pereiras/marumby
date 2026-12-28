@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CartaoAtividade from '../../components/CartaoAtividade.astro';
+import { areas, formatos, perfis, whats } from '../../lib/site';
+const itens = (await getCollection('atividades')).sort((a, b) => a.data.ordem - b.data.ordem);
+const grupos = [
+  { nome: 'perfil', legenda: 'Quem é você', opcoes: Object.entries(perfis).map(([id, p]) => [id, p.filtro]) },
+  { nome: 'area', legenda: 'Área', opcoes: Object.entries(areas) },
+  { nome: 'formato', legenda: 'Formato', opcoes: Object.entries(formatos) },
+];
+---
+
+<Base titulo="Atividades e cursos" descricao="Dias de montanha e escalada, cursos de montanhismo, escalada em rocha e gelo, formação de condutores, primeiros socorros, trabalho seguro e resgate.">
+  <header class="topo sol"><div class="miolo">
+    <h1>Atividades e cursos</h1>
+    <p class="lide">De um primeiro dia na montanha ao resgate em equipe. Escolha seu perfil para ver o que combina com você.</p>
+  </div></header>
+  <section class="faixa lista" aria-labelledby="catalogo">
+    <div class="miolo">
+      <h2 class="so-leitor" id="catalogo">Catálogo</h2>
+      <div class="painel" id="filtros" hidden>
+        {grupos.map((g) => (
+          <fieldset class="filtros" data-grupo={g.nome}>
+            <legend>{g.legenda}</legend>
+            <button type="button" aria-pressed="true" data-valor="">Tudo</button>
+            {g.opcoes.map(([v, t]) => <button type="button" aria-pressed="false" data-valor={v}>{t}</button>)}
+          </fieldset>
+        ))}
+        <p id="conta" role="status">{itens.length} atividades</p>
+      </div>
+      <ul class="grade">
+        {itens.map((item) => (
+          <li data-perfil={item.data.perfis.join(' ')} data-area={item.data.area} data-formato={item.data.formato}><CartaoAtividade item={item} /></li>
+        ))}
+      </ul>
+      <div class="vazio" hidden>
+        <h2>Nenhuma atividade com essa combinação</h2>
+        <p>Muita coisa é montada sob medida. Conte o que você procura.</p>
+        <div class="botoes">
+          <button class="botao vazado" id="limpar" type="button">Limpar filtros</button>
+          <a class="botao" href={whats('Olá! Procuro uma atividade que não encontrei no site.')} target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const painel = document.getElementById('filtros')!;
+  const grupos = [...painel.querySelectorAll<HTMLElement>('[data-grupo]')];
+  const cartoes = [...document.querySelectorAll<HTMLElement>('.grade > li')];
+  const vazio = document.querySelector<HTMLElement>('.vazio')!;
+  painel.hidden = false;
+
+  const aplicar = (gravar = true) => {
+    const q = new URLSearchParams();
+    for (const g of grupos) {
+      const v = g.querySelector<HTMLElement>('[aria-pressed="true"]')?.dataset.valor;
+      if (v) q.set(g.dataset.grupo!, v);
+    }
+    let n = 0;
+    for (const c of cartoes) {
+      const ok = [...q].every(([k, v]) => (c.dataset[k] ?? '').split(' ').includes(v));
+      c.hidden = !ok;
+      if (ok) n++;
+    }
+    document.getElementById('conta')!.textContent = n === 1 ? '1 atividade' : `${n} atividades`;
+    vazio.hidden = n > 0;
+    if (gravar) history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+  };
+  const marcar = (g: HTMLElement, valor: string) => {
+    const bs = [...g.querySelectorAll<HTMLButtonElement>('button')];
+    const alvo = bs.find((b) => b.dataset.valor === valor) ?? bs[0];
+    bs.forEach((b) => b.setAttribute('aria-pressed', String(b === alvo)));
+  };
+  const lerEndereco = () => {
+    const q = new URLSearchParams(location.search);
+    grupos.forEach((g) => marcar(g, q.get(g.dataset.grupo!) ?? ''));
+    aplicar(false);
+  };
+  painel.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest('button');
+    if (b) { marcar(b.closest<HTMLElement>('[data-grupo]')!, b.dataset.valor!); aplicar(); }
+  });
+  document.getElementById('limpar')!.addEventListener('click', () => { grupos.forEach((g) => marcar(g, '')); aplicar(); });
+  addEventListener('popstate', lerEndereco);
+  lerEndereco();
+</script>
+
+<style>
+  .lista { padding-top: 40px; }
+  .painel { display: flex; flex-wrap: wrap; gap: 22px 48px; margin-bottom: 36px; }
+  #conta { width: 100%; font-weight: 700; color: var(--noite); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 22px; }
+  .vazio { display: grid; gap: 16px; justify-items: start; padding: 48px 0; }
+</style>

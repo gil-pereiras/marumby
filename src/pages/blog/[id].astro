@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import { textosPublicados } from '../../lib/conteudo';
+import Base from '../../layouts/Base.astro';
+import { iso, mesAno, minutos } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await textosPublicados()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const d = post.data;
+const { Content } = await render(post);
+const outros = (await textosPublicados()).filter((p) => p.id !== post.id).slice(0, 3);
+---
+
+<Base titulo={d.titulo} descricao={d.resumo} foto={d.foto}>
+  <article>
+    <header class="topo sol"><div class="miolo">
+      <p><a href="/blog/">Blog</a> / {d.categoria}</p>
+      <h1>{d.titulo}</h1>
+      <p class="lide">{d.resumo}</p>
+      <p>{d.autor}{d.data && <Fragment>, <time datetime={iso(d.data)}>{mesAno(d.data)}</time></Fragment>}. {minutos(post.body)} min de leitura.</p>
+    </div></header>
+    <Image class="foto" src={d.foto} alt={d.fotoAlt} layout="full-width" loading="eager" />
+    <div class="faixa"><div class="prosa"><Content /></div></div>
+  </article>
+  {outros.length > 0 && <section class="faixa bruma"><div class="miolo"><h2>Continue lendo</h2><ul>{outros.map((o) => <li><a href={`/blog/${o.id}/`}><h3>{o.data.titulo}</h3><p>{o.data.resumo}</p></a></li>)}</ul></div></section>}
+</Base>
+
+<style>
+  .foto { width: 100%; height: clamp(240px, 42vw, 600px); object-fit: cover; }
+  .prosa { margin-inline: auto; font-size: 1.25rem; }
+  ul { margin-top: 20px; } li a { display: block; padding: 18px 0; border-top: 1px solid var(--linha); text-decoration: none; } li a:hover h3 { text-decoration: underline; }
+</style>

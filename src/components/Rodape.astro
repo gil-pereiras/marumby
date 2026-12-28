@@ -1,0 +1,45 @@
+---
+import Marca from './Marca.astro';
+import { menu, site, whats } from '../lib/site';
+---
+
+<footer class="escura">
+  <div class="miolo">
+    <div class="alto">
+      <div class="quem">
+        <a href="/" aria-label="Marumby Montanhismo, página inicial"><Marca clara /></a>
+        <p>Difundir a vida ao ar livre, com segurança e consciência ecológica.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h2>Navegue</h2>
+        {menu.map((m) => <a href={m.href}>{m.texto}</a>)}
+      </nav>
+      <div>
+        <h2>Fale com a gente</h2>
+        <a href={whats()} target="_blank" rel="noopener">WhatsApp {site.telefone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a href={site.facebook} target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <address>
+        <h2>Onde estamos</h2>
+        Rua Argemiro F. da Cruz, 540<br />Borda do Campo, Quatro Barras/PR<br />CEP 83420-000
+      </address>
+    </div>
+    <p class="fim">© {new Date().getFullYear()} {site.nome}. CNPJ {site.cnpj}. CADASTUR {site.cadastur}. Este site não usa cookies nem rastreadores.</p>
+  </div>
+</footer>
+
+<style>
+  footer { padding: clamp(48px, 6vw, 84px) var(--lado) 100px; font-size: 1.0625rem; }
+  .alto { display: grid; grid-template-columns: 1.6fr 1fr 1.3fr 1.4fr; gap: 40px; }
+  .quem { display: grid; gap: 18px; align-content: start; }
+  .quem p { max-width: 24em; }
+  h2 { font: 700 1.0625rem/1.4 var(--texto); color: var(--sol); margin-bottom: 8px; }
+  nav a, .alto div:not(.quem) > a { display: block; width: fit-content; padding: 6px 0; text-decoration: none; }
+  nav a:hover, .alto div:not(.quem) > a:hover { text-decoration: underline; }
+  address { font-style: normal; line-height: 1.7; }
+  .fim { margin-top: 48px; padding-top: 20px; border-top: 1px solid #ffffff2e; font-size: 0.9375rem; color: #bcd3ca; }
+  @media (max-width: 900px) { .alto { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .alto { grid-template-columns: 1fr; gap: 28px; } }
+</style>

@@ -1,0 +1,104 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { fotosEmOrdem } from '../lib/conteudo';
+import Base from '../layouts/Base.astro';
+const fotos = await Promise.all((await fotosEmOrdem()).map(async ({ data: f }) => ({
+  ...f,
+  grande: (await getImage({ src: f.foto, width: Math.min(1600, f.foto.width), format: 'webp', quality: 78, layout: 'none' })).src,
+})));
+const categorias = [...new Set(fotos.map((f) => f.categoria))];
+---
+
+<Base titulo="Galeria" descricao="Fotos de montanhas, escaladas, expedições e capacitações da Marumby.">
+  <header class="topo sol"><div class="miolo">
+    <h1>Galeria</h1>
+    <p class="lide">Montanhas, vias, expedições e gente em mais de duas décadas de Marumby.</p>
+  </div></header>
+  <section class="faixa fotos" aria-label="Fotos">
+    <fieldset class="filtros" id="filtros" hidden>
+      <legend>Mostrar</legend>
+      <button type="button" aria-pressed="true" data-valor="">Tudo</button>
+      {categorias.map((c) => <button type="button" aria-pressed="false" data-valor={c}>{c}</button>)}
+    </fieldset>
+    <ul>
+      {fotos.map((f) => (
+        <li data-cat={f.categoria} style={`--r:${(f.foto.width / f.foto.height).toFixed(3)}`}>
+          <a href={f.grande} data-legenda={f.legenda} data-credito={f.credito}>
+            <Image src={f.foto} alt={f.legenda} width={700} sizes="(max-width: 700px) 92vw, 480px" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <dialog id="ampliada" aria-label="Foto ampliada">
+    <figure><img alt="" /><figcaption><p></p><span></span></figcaption></figure>
+    <button class="ant" type="button" aria-label="Foto anterior">←</button>
+    <button class="prox" type="button" aria-label="Próxima foto">→</button>
+    <button class="fecha" type="button">Fechar</button>
+  </dialog>
+</Base>
+
+<script>
+  const itens = [...document.querySelectorAll<HTMLElement>('.fotos li')];
+  const filtros = document.getElementById('filtros')!;
+  const caixa = document.getElementById('ampliada') as HTMLDialogElement;
+  const img = caixa.querySelector('img')!;
+  let atual = 0;
+  const visiveis = () => itens.filter((li) => !li.hidden).map((li) => li.querySelector('a')!);
+  const mostra = (i: number) => {
+    const v = visiveis();
+    atual = (i + v.length) % v.length;
+    const a = v[atual];
+    img.src = a.href;
+    img.alt = a.dataset.legenda!;
+    caixa.querySelector('p')!.textContent = a.dataset.legenda!;
+    caixa.querySelector('span')!.textContent = `${a.dataset.credito}, ${atual + 1} de ${v.length}`;
+    new Image().src = v[(atual + 1) % v.length].href;
+  };
+
+  filtros.hidden = false;
+  filtros.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest('button');
+    if (!b) return;
+    filtros.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    itens.forEach((li) => (li.hidden = !!b.dataset.valor && li.dataset.cat !== b.dataset.valor));
+  });
+  document.querySelector('.fotos ul')!.addEventListener('click', (e) => {
+    const me = e as MouseEvent;
+    const a = (e.target as Element).closest('a');
+    if (!a || me.ctrlKey || me.metaKey || me.shiftKey) return;
+    e.preventDefault();
+    mostra(visiveis().indexOf(a));
+    caixa.showModal();
+  });
+  caixa.querySelector('.ant')!.addEventListener('click', () => mostra(atual - 1));
+  caixa.querySelector('.prox')!.addEventListener('click', () => mostra(atual + 1));
+  caixa.querySelector('.fecha')!.addEventListener('click', () => caixa.close());
+  caixa.addEventListener('click', (e) => { if (e.target === caixa) caixa.close(); });
+  caixa.addEventListener('close', () => visiveis()[atual]?.focus());
+  caixa.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') mostra(atual - 1);
+    if (e.key === 'ArrowRight') mostra(atual + 1);
+  });
+  let x0 = 0;
+  caixa.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : NaN; }, { passive: true });
+  caixa.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) mostra(atual + (dx < 0 ? 1 : -1));
+  });
+</script>
+
+<style>
+  .fotos { padding-top: 36px; }
+  .fotos ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .fotos li { flex: calc(var(--r) * 10) 1 calc(var(--r) * 250px); max-width: calc(var(--r) * 460px); }
+  .fotos a { display: block; height: 100%; overflow: hidden; border-radius: 4px; }
+  .fotos :global(img) { width: 100%; height: 100%; aspect-ratio: var(--r); object-fit: cover; transition: transform 0.5s; }
+  .fotos a:hover :global(img) { transform: scale(1.04); }
+  dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--fundo-mata); color: #fff; }
+  dialog figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; margin: 0; padding: 72px clamp(14px, 6vw, 96px) 20px; gap: 14px; }
+  dialog img { width: 100%; height: 100%; object-fit: contain; }
+  figcaption { text-align: center; } figcaption span { color: #bcd3ca; }
+  dialog button { position: absolute; min-width: 48px; min-height: 48px; border: 0; border-radius: 6px; background: var(--sol); color: var(--noite); font-weight: 700; font-size: 1.2rem; cursor: pointer; }
+  .ant { left: 14px; top: 14px; } .prox { left: 70px; top: 14px; } .fecha { right: 14px; top: 14px; padding: 0 20px; }
+</style>

@@ -1,0 +1,15 @@
+---
+interface Props { clara?: boolean }
+const { clara } = Astro.props;
+---
+
+<span class="marca">
+  <img class="emblema" src="/marca/emblema.svg" width="82" height="41" alt="" />
+  {clara ? <span class="letreiro" /> : <img src="/marca/letreiro.svg" width="118" height="44" alt="" />}
+</span>
+
+<style>
+  .marca { display: flex; align-items: center; gap: 12px; }
+  .marca > * { flex: none; }
+  .letreiro { width: 118px; height: 44px; background: #fff; mask: url('/marca/letreiro.svg') center / contain no-repeat; }
+</style>
