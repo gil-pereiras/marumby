@@ -1,6 +1,5 @@
 ---
 titulo: "Palestras"
-area: aventura
 tema: "Palestras"
 perfis: [corporacao]
 formato: palestra

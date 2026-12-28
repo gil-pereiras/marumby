@@ -1,6 +1,5 @@
 ---
 titulo: "Escalada em Rocha Básico"
-area: aventura
 tema: "Escalada em rocha"
 perfis: [iniciante]
 formato: curso

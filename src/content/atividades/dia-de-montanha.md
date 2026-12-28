@@ -1,6 +1,5 @@
 ---
 titulo: "Dia de Montanha"
-area: aventura
 tema: "Montanhismo"
 perfis: [iniciante]
 formato: dia

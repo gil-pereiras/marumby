@@ -1,6 +1,5 @@
 ---
 titulo: "Primeiros Socorros em Ambientes Naturais"
-area: aventura
 tema: "Primeiros socorros"
 perfis: [praticante, condutor]
 formato: curso

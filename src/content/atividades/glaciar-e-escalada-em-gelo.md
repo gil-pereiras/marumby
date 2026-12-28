@@ -1,6 +1,5 @@
 ---
 titulo: "Deslocamento em Glaciar e Escalada em Gelo"
-area: aventura
 tema: "Escalada em gelo"
 perfis: [praticante]
 formato: expedicao

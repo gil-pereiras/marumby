@@ -1,6 +1,5 @@
 ---
 titulo: "Resgate em Ambiente Vertical em Áreas Naturais"
-area: aventura
 tema: "Busca e resgate"
 perfis: [condutor, corporacao]
 formato: curso
@@ -32,9 +31,9 @@ inclui:
 naoInclui:
   - "Local das aulas"
   - "Transporte, alimentação e hospedagem"
-fotoAlt: "Dois participantes de capacete observam uma fenda de rocha no Anhangava"
+fotoAlt: "Socorrista acompanha uma vítima simulada em maca suspensa por cordas, no Parque Nacional do Iguaçu"
 ordem: 12
-foto: "../../assets/fotos/fissura-de-mao.jpg"
+foto: "../../assets/fotos/resgate-parque-iguacu.jpg"
 ---
 
 Forma grupos para realizar resgates em equipe em ambiente vertical. É recomendável ter conhecimento prévio de socorros de urgência e de técnicas verticais.

@@ -13,7 +13,6 @@ const atividades = defineCollection({
   schema: ({ image }) =>
     z.object({
       titulo: z.string(),
-      area: z.enum(['aventura', 'trabalho']),
       tema: z.string(),
       perfis: z.array(z.enum(['iniciante', 'praticante', 'condutor', 'corporacao'])).min(1),
       formato: z.enum(['dia', 'curso', 'expedicao', 'palestra']),
@@ -56,7 +55,7 @@ const galeria = defineCollection({
       foto: image(),
       legenda: z.string(),
       credito: z.string(),
-      categoria: z.enum(['Montanhas', 'Escalada', 'Expedições', 'Resgate e trabalho', 'Natureza e vivências']),
+      categoria: z.enum(['Montanhas', 'Escalada', 'Expedições', 'Cursos e resgate', 'Natureza e vivências']),
     }),
 });
 

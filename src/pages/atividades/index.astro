@@ -2,19 +2,19 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CartaoAtividade from '../../components/CartaoAtividade.astro';
-import { areas, formatos, perfis, whats } from '../../lib/site';
+import { perfis, slug, whats } from '../../lib/site';
 const itens = (await getCollection('atividades')).sort((a, b) => a.data.ordem - b.data.ordem);
+const temas = [...new Set(itens.map((i) => i.data.tema))];
 const grupos = [
   { nome: 'perfil', legenda: 'Quem é você', opcoes: Object.entries(perfis).map(([id, p]) => [id, p.filtro]) },
-  { nome: 'area', legenda: 'Área', opcoes: Object.entries(areas) },
-  { nome: 'formato', legenda: 'Formato', opcoes: Object.entries(formatos) },
+  { nome: 'tema', legenda: 'O que você procura', opcoes: temas.map((t) => [slug(t), t]) },
 ];
 ---
 
-<Base titulo="Atividades e cursos" descricao="Dias de montanha e escalada, cursos de montanhismo, escalada em rocha e gelo, formação de condutores, primeiros socorros, trabalho seguro e resgate.">
+<Base titulo="Atividades e cursos" descricao="Dias de montanha e escalada, cursos de montanhismo, escalada em rocha e gelo, formação de condutores, primeiros socorros, busca e resgate.">
   <header class="topo sol"><div class="miolo">
     <h1>Atividades e cursos</h1>
-    <p class="lide">De um primeiro dia na montanha ao resgate em equipe. Escolha seu perfil para ver o que combina com você.</p>
+    <p class="lide">Aventura Segura, de um primeiro dia na montanha ao resgate em equipe. Escolha seu perfil ou um tema.</p>
   </div></header>
   <section class="faixa lista" aria-labelledby="catalogo">
     <div class="miolo">
@@ -31,7 +31,7 @@ const grupos = [
       </div>
       <ul class="grade">
         {itens.map((item) => (
-          <li data-perfil={item.data.perfis.join(' ')} data-area={item.data.area} data-formato={item.data.formato}><CartaoAtividade item={item} /></li>
+          <li data-perfil={item.data.perfis.join(' ')} data-tema={slug(item.data.tema)}><CartaoAtividade item={item} /></li>
         ))}
       </ul>
       <div class="vazio" hidden>

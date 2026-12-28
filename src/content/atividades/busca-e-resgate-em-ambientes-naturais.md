@@ -1,6 +1,5 @@
 ---
 titulo: "Busca e Resgate em Ambientes Naturais"
-area: aventura
 tema: "Busca e resgate"
 perfis: [condutor, corporacao]
 formato: curso

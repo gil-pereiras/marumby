@@ -25,7 +25,6 @@ CREATE TABLE atividades (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   slug VARCHAR(120) NOT NULL UNIQUE,
   titulo VARCHAR(160) NOT NULL,
-  area ENUM('aventura', 'trabalho') NOT NULL,
   tema VARCHAR(80) NOT NULL,
   perfis JSON NOT NULL,
   formato ENUM('dia', 'curso', 'expedicao', 'palestra') NOT NULL,
@@ -83,7 +82,7 @@ CREATE TABLE fotos (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   midia_id INT UNSIGNED NOT NULL,
   legenda VARCHAR(255) NOT NULL,
-  categoria ENUM('Montanhas', 'Escalada', 'Expedições', 'Resgate e trabalho', 'Natureza e vivências') NOT NULL,
+  categoria ENUM('Montanhas', 'Escalada', 'Expedições', 'Cursos e resgate', 'Natureza e vivências') NOT NULL,
   ordem SMALLINT NOT NULL DEFAULT 0,
   INDEX (categoria, ordem),
   FOREIGN KEY (midia_id) REFERENCES midias (id)

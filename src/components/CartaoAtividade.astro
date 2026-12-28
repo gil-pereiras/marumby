@@ -1,17 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { areas } from '../lib/site';
 interface Props { item: CollectionEntry<'atividades'> }
 const { item } = Astro.props;
 const d = item.data;
 ---
 
-<article class:list={['cartao', d.area]}>
+<article class="cartao">
   <a href={`/atividades/${item.id}/`}>
     <div class="foto"><Image src={d.foto} alt="" width={560} height={380} sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 390px" style={`object-position:${d.foco}`} /></div>
     <div class="texto">
-      <p class="tema">{d.area === 'trabalho' ? areas.trabalho : d.tema}</p>
+      <p class="tema">{d.tema}</p>
       <h3>{d.titulo}</h3>
       <p>{d.resumo}</p>
       <p class="tempo">{d.duracao}</p>
@@ -27,8 +26,6 @@ const d = item.data;
   a:hover .foto :global(img) { transform: scale(1.04); }
   .texto { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 20px 22px 22px; }
   .tema { color: var(--mata); font-weight: 700; }
-  .trabalho a { background: #e9eaf6; }
-  .trabalho .tema { color: var(--noite); }
   .tempo { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--noite); }
   a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
 </style>

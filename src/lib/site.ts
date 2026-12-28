@@ -1,7 +1,7 @@
 export const site = {
   nome: 'Marumby Montanhismo',
   descricao:
-    'Escola de montanhismo na Serra do Mar do Paraná. Capacitações em montanhismo, escalada em rocha e gelo, trabalho seguro e resgate em ambiente vertical desde 2001.',
+    'Escola de montanhismo na Serra do Mar do Paraná. Capacitações em montanhismo, escalada em rocha e gelo, condução de grupos, primeiros socorros, busca e resgate desde 2001.',
   telefone: '(41) 99119-6727',
   whatsapp: '5541991196727',
   email: 'falecom@marumby.tur.br',
@@ -25,11 +25,11 @@ export const perfis = {
   iniciante: { filtro: 'Estou começando', frase: 'Nunca subi uma montanha', texto: 'Um dia guiado ou um curso básico, a partir dos 7 anos.' },
   praticante: { filtro: 'Já pratico', frase: 'Já pratico e quero evoluir', texto: 'Aperfeiçoamento, autorresgate, gelo e primeiros socorros.' },
   condutor: { filtro: 'Conduzo grupos', frase: 'Conduzo grupos na natureza', texto: 'Formação de condutores, técnicas verticais, busca e resgate.' },
-  corporacao: { filtro: 'Corporação ou empresa', frase: 'Represento uma corporação ou empresa', texto: 'Bombeiros, militares, brigadas e profissionais que trabalham em altura.' },
+  corporacao: { filtro: 'Parque, empresa ou grupo', frase: 'Represento um parque, uma empresa ou um grupo', texto: 'Busca e resgate, resgate com cordas e palestras.' },
 } as const;
 
-export const areas = { aventura: 'Aventura Segura', trabalho: 'Trabalho Seguro' } as const;
-export const formatos = { dia: 'Um dia', curso: 'Curso', expedicao: 'Expedição', palestra: 'Palestra' } as const;
+/** "Escalada em rocha" → "escalada-em-rocha", para os filtros no endereço da página. */
+export const slug = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\W+/g, '-');
 
 export const whats = (mensagem = 'Olá! Vim pelo site e gostaria de conversar com a Marumby.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(mensagem)}`;

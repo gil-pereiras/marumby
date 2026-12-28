@@ -1,6 +1,5 @@
 ---
 titulo: "PAARE: Prevenção de Acidentes e Autorresgate em Escalada"
-area: aventura
 tema: "Escalada em rocha"
 perfis: [praticante]
 formato: curso

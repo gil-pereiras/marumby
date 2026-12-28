@@ -1,6 +1,5 @@
 ---
 titulo: "Aperfeiçoamento em Escalada em Rocha"
-area: aventura
 tema: "Escalada em rocha"
 perfis: [praticante]
 formato: curso

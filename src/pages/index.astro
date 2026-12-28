@@ -4,8 +4,6 @@ import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ListaAgenda from '../components/ListaAgenda.astro';
 import macico from '../assets/marca/macico.png';
-import rocha from '../assets/fotos/branco-no-preto.jpg';
-import arvore from '../assets/fotos/trabalho-em-arvore.jpg';
 import { proximas } from '../lib/agenda';
 import { fotosEmOrdem, textosPublicados } from '../lib/conteudo';
 import { minutos, perfis, whats } from '../lib/site';
@@ -14,7 +12,7 @@ const cenas = [
   { id: 'dia-de-montanha', cor: 'sol' },
   { id: 'escalada-em-rocha-basico', cor: 'mata' },
   { id: 'glaciar-e-escalada-em-gelo', cor: 'noite' },
-  { id: 'rav-resgate-em-ambiente-vertical', cor: 'bruma' },
+  { id: 'conducao-de-grupos-na-natureza', cor: 'bruma' },
 ];
 const destaques = await Promise.all(cenas.map(async (c) => ({ ...c, item: (await getEntry('atividades', c.id))! })));
 const turmas = (await proximas()).slice(0, 4);
@@ -26,7 +24,7 @@ const duvidas = [
   ['Preciso comprar equipamento?', 'Para começar, não. O equipamento de segurança está incluído nas atividades para iniciantes. Em cada página você encontra o que está incluído e o que levar.'],
   ['Tem seguro?', 'Sim. As atividades práticas incluem seguro de acidentes pessoais.'],
   ['Quanto custa?', 'O valor depende da atividade, do local e do tamanho do grupo. Mande uma mensagem dizendo o que você quer fazer e quantas pessoas vão, e a gente responde com a proposta.'],
-  ['Vocês vão até a minha cidade?', 'Sim. Cursos como o PAARE, a formação de condutores e as capacitações para corporações já aconteceram em vários estados. O local é definido com quem organiza.'],
+  ['Vocês vão até a minha cidade?', 'Sim. Cursos como o PAARE, a formação de condutores e a de grupos de busca e resgate já aconteceram em vários estados. O local é definido com quem organiza.'],
 ];
 ---
 
@@ -56,15 +54,14 @@ const duvidas = [
     </div>
   </section>
 
-  <section class="frentes" aria-label="Áreas de atuação">
-    <a href="/atividades/?area=aventura" class="aventura">
-      <Image src={rocha} alt="Pessoa escalando a via Branco no Preto, no Anhangava" width={1100} sizes="(max-width: 800px) 100vw, 50vw" />
-      <div><h2>Aventura Segura</h2><p>Montanhismo, escalada em rocha e gelo, primeiros socorros, busca e resgate, para esportistas, iniciantes e condutores.</p></div>
-    </a>
-    <a href="/atividades/?area=trabalho" class="trabalho">
-      <Image src={arvore} alt="Profissional sobe em árvore com cordas e equipamento de segurança" width={1100} sizes="(max-width: 800px) 100vw, 50vw" />
-      <div><h2>Trabalho Seguro</h2><p>Técnicas verticais, autorresgate e resgate em equipe para bombeiros, militares e profissionais em árvores e áreas naturais.</p></div>
-    </a>
+  <section class="faixa segura">
+    <div class="miolo">
+      <h2>Aventura Segura</h2>
+      <div>
+        <p class="lide">Montanhismo, escalada em rocha e gelo, primeiros socorros, condução de grupos, busca e resgate. Tudo com a prevenção de acidentes em primeiro lugar.</p>
+        <a class="seta" href="/atividades/">Ver todas as atividades</a>
+      </div>
+    </div>
   </section>
 
   <section class="cenas" aria-label="Atividades em destaque">
@@ -170,16 +167,9 @@ const duvidas = [
   .caminhos a:hover { padding-left: 16px; }
   .caminhos a:hover strong { color: var(--sol); }
 
-  .frentes { display: grid; grid-template-columns: 1fr 1fr; }
-  .frentes a { display: grid; grid-template-rows: auto 1fr; color: #fff; text-decoration: none; overflow: hidden; }
-  .frentes :global(img) { width: 100%; height: clamp(280px, 40vw, 600px); object-fit: cover; }
-  .frentes .trabalho :global(img) { object-position: 50% 42%; }
-  .frentes div { display: grid; gap: 10px; align-content: start; padding: 30px var(--lado) 44px; }
-  .frentes h2 { color: #fff; }
-  .frentes p { max-width: 30em; }
-  .aventura div { background: var(--mata); }
-  .trabalho div { background: var(--noite); }
-  .frentes a:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--sol); }
+
+  .segura .miolo { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px 64px; }
+  .segura .lide { margin-bottom: 20px; }
 
   .cenas article { position: sticky; top: calc(71px + var(--i) * 14px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: min(76vh, 640px); }
   .cenas :global(img) { width: 100%; height: 100%; object-fit: cover; }
@@ -225,13 +215,12 @@ const duvidas = [
   .leituras li a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
 
   @media (max-width: 800px) {
-    .abre-site .miolo, .historia .miolo, .duvidas, .leituras { grid-template-columns: 1fr; }
+    .abre-site .miolo, .segura .miolo, .historia .miolo, .duvidas, .leituras { grid-template-columns: 1fr; }
     .caminhos li a { grid-template-columns: 1fr auto; }
     .caminhos span { grid-row: 2; }
     .caminhos i { grid-row: 1 / 3; grid-column: 2; }
-    .frentes, .ritmo { grid-template-columns: 1fr; }
-    .frentes :global(img) { height: 62vw; }
-    .cenas article { grid-template-columns: 1fr; grid-template-rows: 1fr 34vh; min-height: calc(100svh - 120px); }
+    .ritmo { grid-template-columns: 1fr; }
+      .cenas article { grid-template-columns: 1fr; grid-template-rows: 1fr 34vh; min-height: calc(100svh - 120px); }
     .cenas .texto { padding: 32px var(--lado) 28px; gap: 16px; }
     .historia dl { grid-template-columns: 1fr; gap: 20px; }
     .leituras li a { grid-template-columns: 1fr auto; }

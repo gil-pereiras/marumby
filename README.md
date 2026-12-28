@@ -35,6 +35,7 @@ Se faltar um campo ou uma data estiver errada, `npm run build` para e diz qual a
 2. Rode `npm run build`.
 3. Envie o conteúdo de `dist/` para a pasta pública da hospedagem, inclusive o arquivo oculto `.htaccess`.
 4. **Mantenha no servidor a pasta `_docs/` do site antigo.** A biblioteca do blog aponta para os PDFs dela.
+   Dela podem sair os documentos da antiga área de Trabalho Seguro: `ambiente.doc`, `consequencias.doc`, `fundamentos.doc`, `nr-35.pdf` e `sindrome.doc`.
 5. Apague as páginas antigas da raiz e confira se um endereço antigo leva à página nova.
 
 `public/.htaccess` redireciona os endereços antigos para os novos, para que links e posições no Google não se percam. Ele funciona em servidores Apache e LiteSpeed.

@@ -1,6 +1,5 @@
 ---
 titulo: "Dia de Escalada"
-area: aventura
 tema: "Escalada em rocha"
 perfis: [iniciante]
 formato: dia

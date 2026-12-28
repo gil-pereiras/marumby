@@ -1,6 +1,5 @@
 ---
 titulo: "Iniciação ao Montanhismo"
-area: aventura
 tema: "Montanhismo"
 perfis: [iniciante]
 formato: curso

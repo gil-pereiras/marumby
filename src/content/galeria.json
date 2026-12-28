@@ -39,7 +39,7 @@
     "foto": "../assets/fotos/treinamento-anhangava.jpg",
     "legenda": "Treinamento da Marumby no Anhangava, Quatro Barras/PR",
     "credito": "Arquivo Marumby",
-    "categoria": "Resgate e trabalho"
+    "categoria": "Cursos e resgate"
   },
   {
     "id": "orquidea-sofronites",
@@ -67,7 +67,7 @@
     "foto": "../assets/fotos/resgate-parque-iguacu.jpg",
     "legenda": "Capacitação de Resgate em Ambiente Vertical, Parque Nacional do Iguaçu",
     "credito": "Arquivo Marumby",
-    "categoria": "Resgate e trabalho"
+    "categoria": "Cursos e resgate"
   },
   {
     "id": "acampamento-mckinley-1996",
@@ -89,13 +89,6 @@
     "legenda": "Olimpo, Conjunto Marumbi, Morretes/PR",
     "credito": "Arquivo Marumby",
     "categoria": "Montanhas"
-  },
-  {
-    "id": "trabalho-em-arvore",
-    "foto": "../assets/fotos/trabalho-em-arvore.jpg",
-    "legenda": "Trabalho em árvore para a Copel, Usina Salto Caxias/PR",
-    "credito": "Arquivo Marumby",
-    "categoria": "Resgate e trabalho"
   },
   {
     "id": "curso-de-condutores",
@@ -130,7 +123,7 @@
     "foto": "../assets/fotos/paare-campo-base.jpg",
     "legenda": "PAARE em Curitiba/PR, Ginásio Campo Base",
     "credito": "Arquivo Marumby",
-    "categoria": "Resgate e trabalho"
+    "categoria": "Cursos e resgate"
   },
   {
     "id": "serra-do-marumbi",
@@ -172,7 +165,7 @@
     "foto": "../assets/fotos/paare-paraiba-2012.jpg",
     "legenda": "PAARE na Paraíba, julho de 2012",
     "credito": "Arquivo Marumby",
-    "categoria": "Resgate e trabalho"
+    "categoria": "Cursos e resgate"
   },
   {
     "id": "silhuetas",
@@ -201,13 +194,6 @@
     "legenda": "Pico Menor, Três Picos, Friburgo/RJ",
     "credito": "Arquivo Marumby",
     "categoria": "Escalada"
-  },
-  {
-    "id": "diagnostico-arboricola",
-    "foto": "../assets/fotos/diagnostico-arboricola.jpg",
-    "legenda": "Diagnóstico arborícola, Clube Santa Mônica, Colombo/PR",
-    "credito": "André T. Cavassani",
-    "categoria": "Resgate e trabalho"
   },
   {
     "id": "cerro-catedral-acampamento",

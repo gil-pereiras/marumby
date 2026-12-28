@@ -1,6 +1,5 @@
 ---
 titulo: "Condução de Grupos na Natureza"
-area: aventura
 tema: "Condutores de aventura"
 perfis: [condutor]
 formato: curso

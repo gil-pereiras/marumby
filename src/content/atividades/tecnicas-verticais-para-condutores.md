@@ -1,6 +1,5 @@
 ---
 titulo: "Técnicas em Ambiente Vertical para Condutores"
-area: aventura
 tema: "Condutores de aventura"
 perfis: [condutor]
 formato: curso
