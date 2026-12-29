@@ -41,6 +41,12 @@ Para gerar uma versão de conferência com os exemplos, que não deve ir para o 
 EXEMPLOS=1 npm run build
 ```
 
+## Endereço de teste no GitHub
+
+A cada mudança no ramo principal, `.github/workflows/pagina-de-teste.yml` põe uma versão de aprovação em https://gil-pereiras.github.io/marumby/. Ela mostra as datas de exemplo da agenda e pede aos buscadores que não a listem, mas qualquer pessoa com o link consegue abrir.
+
+Para ligar: em **Settings > Pages**, no campo **Source**, escolha **GitHub Actions**. No plano gratuito do GitHub, o repositório precisa ser público. Para desligar, apague esse arquivo e despublique a página no mesmo lugar.
+
 ## Publicar
 
 1. **Faça uma cópia completa do site atual** antes de tudo.
