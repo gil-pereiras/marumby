@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Trilha from '../components/Trilha.astro';
 import marumbi from '../assets/fotos/marumbi-visto-do-anhangava.jpg';
 import trilha from '../assets/fotos/anhangava-neblina.jpg';
 const equipe = (await getCollection('equipe')).sort((a, b) => a.data.ordem - b.data.ordem);
@@ -14,12 +15,13 @@ const politica = [
   'Melhorar continuamente os serviços, com análises críticas feitas pela empresa e pelos clientes.',
 ];
 const parceiros = ['Andes Ascensiones', 'Gamela Eco Resort', 'Corporate, Seguros Ecotrip', 'Instituto Manacá', 'SOSSul A Casa do Bombeiro', 'Pousada de Selva Mato Limpo', 'Santa Barbara Imports', 'Capim Amarelo Escalada e Montanhismo'];
-const usamos = ['Bonier', 'Climb Clean', 'Quatro Ventos', 'CSL Cordoaria São Leopoldo', 'Five Ten', 'Seguro Ecotrip', 'SOSSul', 'Sogo Terapias Orientais'];
+const usamos = ['Macas Mamute', 'Bonier', 'Climb Clean', 'Quatro Ventos', 'CSL Cordoaria São Leopoldo', 'Five Ten', 'Seguro Ecotrip', 'SOSSul', 'Sogo Terapias Orientais'];
 const iniciais = (n: string) => n.split(' ').filter((_, i, a) => i === 0 || i === a.length - 1).map((p) => p[0]).join('');
 ---
 
 <Base titulo="Sobre a Marumby" descricao="A história da Marumby Montanhismo, a equipe, a política de segurança e o trabalho de conservação na Serra do Mar do Paraná." foto={marumbi}>
   <header class="topo sol"><div class="miolo">
+    <Trilha aqui="Sobre" />
     <h1>Uma escola feita por quem vive a montanha</h1>
     <p class="lide">Nossa missão é oferecer serviços com qualidade, segurança e consciência ecológica. Nossos valores são transparência e simplicidade nas atitudes.</p>
   </div></header>
@@ -28,8 +30,8 @@ const iniciais = (n: string) => n.split(' ').filter((_, i, a) => i === 0 || i ==
   <section class="faixa"><div class="miolo dois">
     <h2>De filosofia de vida a escola</h2>
     <div class="prosa">
-      <p>A Marumby foi formalizada em 2001 por Ronaldo Franzen Junior, o Nativo, que transformou anos de prática e trabalho na montanha em uma escola. O nome vem do Conjunto Marumbi, no Parque Estadual Pico do Marumbi, entre Morretes e Piraquara. São as montanhas da logo.</p>
-      <p>Com a experiência em cordas e nós, Nativo criou uma metodologia de resgate em ambiente vertical. Em 2005, Simone Gonçalves Rodrigues entrou como sócia.</p>
+      <p>A Marumby foi formalizada em 2001 por Ronaldo Franzen Junior, o “Nativo”, que transformou anos de prática e trabalho na montanha em uma escola. O nome vem do Conjunto Marumbi, no Parque Estadual Pico do Marumbi, entre Morretes e Piraquara. São as montanhas da logo.</p>
+      <p>Com a experiência em cordas e nós, “Nativo” criou uma metodologia de resgate em ambiente vertical. Em 2005, Simone Gonçalves Rodrigues entrou como sócia.</p>
       <p>Desde 2008 a sede fica na Borda do Campo, em Quatro Barras, na base do Campo Escola de Montanha Anhangava.</p>
     </div>
   </div></section>
@@ -74,7 +76,7 @@ const iniciais = (n: string) => n.split(' ').filter((_, i, a) => i === 0 || i ==
       <p><strong>Trilha adotada.</strong> Desde 2009 a Marumby cuida da trilha principal do Anhangava pelo Programa Adote uma Montanha, da Confederação Brasileira de Montanhismo e Escalada.</p>
       <p><strong>Mutirões.</strong> A equipe participa do manejo de trilhas nos parques da Serra da Baitaca, Pico Marumbi e Pico Paraná, com sinalização, contenção de erosão e retirada de resíduos.</p>
       <p><strong>Educação.</strong> Apoiamos o projeto Amigos da Natureza, do Colégio Estadual Cecília Meirelles, e divulgamos a campanha Conduta Consciente em Ambientes Naturais.</p>
-      <a class="seta" href="/blog/codigo-de-conduta-na-escalada/">Ler o código de conduta</a>
+      <a class="seta" href="/blog/codigo-de-conduta-na-escalada/">Leia o código de conduta</a>
     </div>
   </section>
 
@@ -114,13 +116,15 @@ const iniciais = (n: string) => n.split(' ').filter((_, i, a) => i === 0 || i ==
   .papel { font-weight: 700; color: var(--mata); margin: 4px 0 6px; }
   .politica { margin: 24px 0; } .politica li { padding: 14px 0; border-top: 1px solid #2a2a6c55; }
   .natureza { display: grid; grid-template-columns: 1fr 1fr; background: var(--bruma); }
-  .natureza :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .natureza .prosa { padding: var(--ar) var(--lado) var(--ar) clamp(24px, 5vw, 80px); } .natureza h2 { margin-top: 0; }
+  .natureza :global(img) { width: 100%; height: 0; min-height: 100%; object-fit: cover; }
+  .natureza .prosa { padding: var(--bl) var(--lado) var(--bl) clamp(24px, 5vw, 80px); }
+  .natureza p { margin-top: calc(1.05em + 16.5px); } .natureza .seta { display: inline-block; margin-top: 25px; }
+  @media (max-width: 900px) { .natureza p { margin-top: calc(1.05em + 7.92px); } }
   .redes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; } .redes h2 { margin-bottom: 14px; font-size: clamp(1.7rem, 3vw, 2.2rem); }
   .redes li { padding: 10px 0; border-top: 1px solid var(--linha); }
   @media (max-width: 860px) {
     .dois, .gente, .natureza, .redes { grid-template-columns: 1fr; }
-    .natureza :global(img) { height: 62vw; }
+    .natureza :global(img) { height: 62vw; min-height: 0; }
     .natureza .prosa { padding-left: var(--lado); }
     .tempo li { grid-template-columns: 78px 1fr; } .tempo b { font-size: 1.8rem; } .tempo span { grid-column: 2; }
   }

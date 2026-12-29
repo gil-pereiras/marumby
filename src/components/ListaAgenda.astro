@@ -23,9 +23,9 @@ const situacoes = { aberta: 'Inscrições abertas', 'ultimas-vagas': 'Últimas v
       <p class="situacao">{situacoes[d.situacao]}</p>
       <div class="acoes">
         {(d.situacao === 'aberta' || d.situacao === 'ultimas-vagas') && (
-          <a class="botao" href={whats(`Olá! Quero me inscrever em ${d.titulo}, de ${periodo(d.inicio, d.fim)}.`)} target="_blank" rel="noopener">Quero participar</a>
+          <a class="botao" href={whats(`Olá! Quero me inscrever em ${d.titulo}, de ${periodo(d.inicio, d.fim)}.`)} target="_blank" rel="noopener">Peça sua inscrição</a>
         )}
-        {d.situacao !== 'cancelada' && <a class="cal" href={`/agenda/${id}.ics`} download>Salvar no calendário</a>}
+        {d.situacao !== 'cancelada' && <a class="cal" href={`/agenda/${id}.ics`} download>Salve no calendário</a>}
       </div>
     </li>
   ))}

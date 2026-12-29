@@ -2,6 +2,7 @@
 # Copie este arquivo, dê outro nome (sem "_" no início) e preencha.
 # O nome do arquivo vira o endereço: meu-texto.md → /blog/meu-texto/
 titulo: Título do texto
+# tituloCompleto: Título mais longo para o alto da página # opcional
 resumo: Uma frase que aparece na lista do blog.
 categoria: Expedições
 autor: Nome de quem escreveu

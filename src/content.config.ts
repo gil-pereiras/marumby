@@ -44,6 +44,8 @@ const agenda = defineCollection({
       horario: z.string().optional(),
       local: z.string(),
       situacao: z.enum(['aberta', 'ultimas-vagas', 'lotada', 'cancelada']).default('aberta'),
+      // Data inventada para ver o formato da página. Nunca entra no site publicado.
+      exemplo: z.boolean().default(false),
     })
     .refine((e) => !e.fim || e.fim >= e.inicio, { message: 'fim não pode ser antes de inicio' }),
 });
@@ -64,12 +66,16 @@ const blog = defineCollection({
   schema: ({ image }) =>
     z.object({
       titulo: z.string(),
+      // Título do alto da página, quando é maior que o da lista
+      tituloCompleto: z.string().optional(),
       resumo: z.string(),
       categoria: z.string(),
       autor: z.string(),
       data: z.coerce.date().optional(),
       foto: image(),
       fotoAlt: z.string(),
+      // Textos sem ordem vêm primeiro, do mais novo para o mais antigo; os numerados vêm depois
+      ordem: z.number().default(0),
       rascunho: z.boolean().default(false),
     }),
 });

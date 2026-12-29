@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { textosPublicados } from '../../lib/conteudo';
+import Trilha from '../../components/Trilha.astro';
 import Base from '../../layouts/Base.astro';
 import { minutos } from '../../lib/site';
 const posts = await textosPublicados();
@@ -17,16 +18,16 @@ const biblioteca = [
 ---
 
 <Base titulo="Blog" descricao="Textos sobre montanhismo, conduta consciente e expedições, e uma biblioteca com guias e relatos para baixar.">
-  <header class="topo sol"><div class="miolo"><h1>Blog</h1><p class="lide">Textos, relatos e guias de quem vive a montanha.</p></div></header>
+  <header class="topo sol"><div class="miolo"><Trilha aqui="Blog" /><h1>Blog</h1><p class="lide">Textos, relatos e guias de quem vive a montanha.</p></div></header>
   <section class="faixa"><div class="miolo">
     {primeiro && (
       <a class="primeiro" href={`/blog/${primeiro.id}/`}>
         <Image src={primeiro.data.foto} alt={primeiro.data.fotoAlt} width={900} loading="eager" sizes="(max-width: 800px) 92vw, 640px" />
-        <div><span>{primeiro.data.categoria}, {minutos(primeiro.body)} min</span><h2>{primeiro.data.titulo}</h2><p class="lide">{primeiro.data.resumo}</p></div>
+        <div><span>{primeiro.data.categoria} [{minutos(primeiro.body)}&nbsp;min]</span><h2>{primeiro.data.titulo}</h2><p class="lide">{primeiro.data.resumo}</p></div>
       </a>
     )}
     <ul class="grade">
-      {resto.map((p) => <li><a href={`/blog/${p.id}/`}><Image src={p.data.foto} alt="" width={600} sizes="(max-width: 700px) 92vw, 600px" /><span>{p.data.categoria}, {minutos(p.body)} min</span><h3>{p.data.titulo}</h3><p>{p.data.resumo}</p></a></li>)}
+      {resto.map((p) => <li><a href={`/blog/${p.id}/`}><Image src={p.data.foto} alt="" width={600} sizes="(max-width: 700px) 92vw, 600px" /><span>{p.data.categoria} [{minutos(p.body)}&nbsp;min]</span><h3>{p.data.titulo}</h3><p>{p.data.resumo}</p></a></li>)}
     </ul>
   </div></section>
   <section class="faixa bruma"><div class="miolo biblioteca">

@@ -3,14 +3,14 @@
     "id": "m01",
     "ano": 1982,
     "titulo": "Primeiro curso de escalada",
-    "texto": "Nativo conhece o Clube Paranaense de Montanhismo, onde conclui o curso básico de escalada em rocha.",
+    "texto": "“Nativo” conhece o Clube Paranaense de Montanhismo, onde conclui o curso básico de escalada em rocha.",
     "tipo": "Escola"
   },
   {
     "id": "m02",
     "ano": 1996,
     "titulo": "Fundação do COSMO",
-    "texto": "Nativo participa da criação do Corpo de Socorro em Montanha, do qual é voluntário até hoje.",
+    "texto": "“Nativo” participa da criação do Corpo de Socorro em Montanha, do qual é voluntário até hoje.",
     "tipo": "Conservação e resgate"
   },
   {
@@ -87,7 +87,7 @@
     "id": "m13",
     "ano": 2012,
     "titulo": "Fitz Roy pela face oeste",
-    "texto": "Nativo volta à Patagônia e escala o Fitz Roy.",
+    "texto": "“Nativo” volta à Patagônia e escala o Fitz Roy.",
     "tipo": "Expedições"
   },
   {

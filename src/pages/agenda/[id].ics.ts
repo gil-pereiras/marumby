@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { iso, site } from '../../lib/site';
 
 export async function getStaticPaths() {
-  return (await getCollection('agenda')).map((e) => ({ params: { id: e.id }, props: { e } }));
+  return (await getCollection('agenda', ({ data }) => !data.exemplo)).map((e) => ({ params: { id: e.id }, props: { e } }));
 }
 
 const limpo = (s: string) => s.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');

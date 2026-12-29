@@ -64,6 +64,7 @@ CREATE TABLE posts (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   slug VARCHAR(160) NOT NULL UNIQUE,
   titulo VARCHAR(200) NOT NULL,
+  titulo_completo VARCHAR(300), -- alto da página, quando é maior que o da lista
   resumo VARCHAR(300) NOT NULL,
   categoria VARCHAR(80) NOT NULL,
   autor VARCHAR(160) NOT NULL,
@@ -71,6 +72,7 @@ CREATE TABLE posts (
   foto_id INT UNSIGNED NOT NULL,
   situacao ENUM('rascunho', 'publicado') NOT NULL DEFAULT 'rascunho',
   publicado_em DATE,
+  ordem SMALLINT NOT NULL DEFAULT 0, -- 0 vem primeiro, do mais novo para o mais antigo
   criado_por INT UNSIGNED,
   atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX (situacao, publicado_em),

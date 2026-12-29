@@ -20,7 +20,7 @@ O arquivo [`esquema.sql`](esquema.sql) cria tudo.
 | Coleção atual | Tabela | Observação |
 |---|---|---|
 | `atividades/*.md` | `atividades` | `slug` é o nome do arquivo e o endereço da página. Listas (perfis, conteúdo, inclui) ficam em JSON |
-| `agenda/*.md` | `turmas` | Aponta para uma atividade. Já prevê o total de vagas |
+| `agenda/*.md` | `turmas` | Aponta para uma atividade. Já prevê o total de vagas. Não importar `agenda/exemplos/`, que são datas inventadas |
 | `blog/*.md` | `posts` | `rascunho` ou `publicado`, com data de publicação |
 | `galeria.json` | `fotos` | A posição na lista vira a coluna `ordem` |
 | `equipe.json` | `equipe` | |

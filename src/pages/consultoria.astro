@@ -1,24 +1,26 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import corda from '../assets/fotos/treinamento-anhangava.jpg';
+import Trilha from '../components/Trilha.astro';
+import grupo from '../assets/fotos/curso-de-condutores.jpg';
 import { whats } from '../lib/site';
 const mensagem = 'Olá! Gostaria de conversar sobre consultoria de gestão da segurança.';
 const clientes = ['SENAC-SP', 'Prefeitura Municipal de Socorro', 'ABETA', 'Instituto de Ecoturismo do Paraná', 'Hotel Fazenda da Gamela', 'Cooperguará Ecotur', 'Associação de Turismo Estrada do Imigrante', 'Águas Vivas Tibagi Turismo', 'COE da Polícia Militar do Paraná', 'Cia. de Cimento Itambé', 'FEMERJ', 'AGUIPERJ', 'Clube Alpino Paulista', 'Centro Excursionista Petropolitano', 'Associação Mineira de Escalada', 'Associação Joinvilense de Montanhismo', 'Outward Bound Brasil', 'UFPR'];
 ---
 
-<Base titulo="Consultoria em segurança" descricao="Gestão da segurança em ecoturismo e turismo de aventura, para parques, operadores e unidades de conservação." foto={corda} mensagem={mensagem}>
+<Base titulo="Consultoria em segurança" descricao="Gestão da segurança em ecoturismo e turismo de aventura, para parques, operadores e áreas protegidas." foto={grupo}>
   <header class="topo sol"><div class="miolo">
+    <Trilha aqui="Consultoria" />
     <h1>Consultoria em gestão da segurança</h1>
-    <p class="lide">Ajudamos organizações de ecoturismo e aventura a identificar perigos, controlar riscos e padronizar o que a equipe faz.</p>
-    <div class="botoes"><a class="botao" href={whats(mensagem)} target="_blank" rel="noopener">Falar sobre o meu projeto</a></div>
+    <p class="lide">Ajudamos instituições do ecoturismo e aventura a identificar perigos, controlar riscos e padronizar o que a equipe faz.</p>
+    <div class="botoes"><a class="botao" href={whats(mensagem)} target="_blank" rel="noopener">Fale sobre o seu projeto</a></div>
   </div></header>
 
   <section class="par">
-    <Image src={corda} alt="Equipe transporta uma maca em laje de rocha durante treinamento" width={1100} loading="eager" sizes="(max-width: 800px) 100vw, 50vw" />
+    <Image src={grupo} alt="Grupo sentado em roda ouve o instrutor em um deck de madeira na mata" width={1100} loading="eager" sizes="(max-width: 800px) 100vw, 50vw" style="object-position: 100% 60%" />
     <div class="prosa mata">
       <h2>O que fazemos</h2>
-      <p>Atendemos órgãos públicos, unidades de conservação, operadores, hotéis-fazenda e parques de aventura que querem implantar ou adequar atividades na natureza.</p>
+      <p>Atendemos órgãos públicos, áreas protegidas, operadores, hotéis-fazenda e parques de aventura que querem implantar ou adequar atividades na natureza.</p>
       <ul>
         <li>Inventário de perigos e riscos</li>
         <li>Padronização de procedimentos e registros</li>
@@ -31,18 +33,18 @@ const clientes = ['SENAC-SP', 'Prefeitura Municipal de Socorro', 'ABETA', 'Insti
 
   <section class="faixa"><div class="miolo">
     <h2>Quem já trabalhou com a Marumby</h2>
-    <p class="nota">Algumas das organizações com que já desenvolvemos capacitações e palestras de aventura.</p>
+    <p class="nota">Conheça algumas instituições onde já desenvolvemos capacitações e palestras de aventura.</p>
     <ul class="clientes">{clientes.map((c) => <li>{c}</li>)}</ul>
   </div></section>
 </Base>
 
 <style>
   .par { display: grid; grid-template-columns: 1fr 1fr; }
-  .par :global(img) { width: 100%; height: 100%; min-height: 520px; object-fit: cover; }
-  .par .prosa { max-width: none; padding: var(--ar) clamp(24px, 5vw, 80px); color: #fff; } .par h2 { margin-top: 0; color: var(--sol); font-size: clamp(2rem, 3.4vw, 2.8rem); }
+  .par :global(img) { width: 100%; height: 0; min-height: 100%; object-fit: cover; }
+  .par .prosa { max-width: none; padding: var(--bl) clamp(24px, 5vw, 80px); color: #fff; } .par h2 { margin-top: 0; color: var(--sol); font-size: clamp(2rem, 3.4vw, 2.8rem); }
   .par .prosa :is(p, ul) { max-width: 34em; } .par li::marker { color: var(--sol); }
   .mata { background: var(--mata); }
   .nota { margin: 12px 0 28px; }
   .clientes { columns: 3 260px; column-gap: 40px; } .clientes li { break-inside: avoid; padding: 10px 0; border-top: 1px solid var(--linha); font-weight: 700; color: var(--noite); }
-  @media (max-width: 800px) { .par { grid-template-columns: 1fr; } .par :global(img) { min-height: 0; height: 62vw; } .par .prosa { padding: 40px var(--lado); } }
+  @media (max-width: 800px) { .par { grid-template-columns: 1fr; } .par :global(img) { min-height: 0; height: 62vw; } .par .prosa { padding-inline: var(--lado); } }
 </style>

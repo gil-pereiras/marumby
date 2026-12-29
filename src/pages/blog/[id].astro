@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import { textosPublicados } from '../../lib/conteudo';
+import Trilha from '../../components/Trilha.astro';
 import Base from '../../layouts/Base.astro';
 import { iso, mesAno, minutos } from '../../lib/site';
 export async function getStaticPaths() {
@@ -16,10 +17,9 @@ const outros = (await textosPublicados()).filter((p) => p.id !== post.id).slice(
 <Base titulo={d.titulo} descricao={d.resumo} foto={d.foto}>
   <article>
     <header class="topo sol"><div class="miolo">
-      <p><a href="/blog/">Blog</a> / {d.categoria}</p>
-      <h1>{d.titulo}</h1>
-      <p class="lide">{d.resumo}</p>
-      <p>{d.autor}{d.data && <Fragment>, <time datetime={iso(d.data)}>{mesAno(d.data)}</time></Fragment>}. {minutos(post.body)} min de leitura.</p>
+      <Trilha itens={[['Blog', '/blog/']]} aqui={d.categoria} grupo />
+      <h1>{d.tituloCompleto ?? d.titulo}</h1>
+      <p class="autor">{d.autor}{d.data && <Fragment> - <time datetime={iso(d.data)}>{mesAno(d.data)}</time></Fragment>} [{minutos(post.body)}&nbsp;min&nbsp;de&nbsp;leitura]</p>
     </div></header>
     <Image class="foto" src={d.foto} alt={d.fotoAlt} layout="full-width" loading="eager" />
     <div class="faixa"><div class="prosa"><Content /></div></div>
@@ -29,6 +29,8 @@ const outros = (await textosPublicados()).filter((p) => p.id !== post.id).slice(
 
 <style>
   .foto { width: 100%; height: clamp(240px, 42vw, 600px); object-fit: cover; }
+  .autor { font-size: 17px; font-style: italic; }
   .prosa { margin-inline: auto; font-size: 1.25rem; }
   ul { margin-top: 20px; } li a { display: block; padding: 18px 0; border-top: 1px solid var(--linha); text-decoration: none; } li a:hover h3 { text-decoration: underline; }
+  li:last-child a { padding-bottom: 0; }
 </style>

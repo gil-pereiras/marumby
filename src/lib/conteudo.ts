@@ -7,6 +7,8 @@ export const fotosEmOrdem = async () => {
   return (await getCollection('galeria')).sort((a, b) => posicao.get(a.id)! - posicao.get(b.id)!);
 };
 
-/** Textos publicados: os mais recentes primeiro, os sem data por último. */
+/** Textos publicados: os mais recentes primeiro, os que têm ordem fixa por último. */
 export const textosPublicados = async () =>
-  (await getCollection('blog', ({ data }) => !data.rascunho)).sort((a, b) => +(b.data.data ?? 0) - +(a.data.data ?? 0));
+  (await getCollection('blog', ({ data }) => !data.rascunho)).sort(
+    (a, b) => a.data.ordem - b.data.ordem || +(b.data.data ?? 0) - +(a.data.data ?? 0),
+  );

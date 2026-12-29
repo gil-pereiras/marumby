@@ -21,6 +21,6 @@ ordem: 13
 foto: "../../assets/fotos/acampamento-mckinley-1996.jpg"
 ---
 
-Nativo compartilha a experiência das expedições de que participou. A conversa pode ser direcionada a planejamento, estratégia, comunicação e trabalho em equipe.
+“Nativo” compartilha a experiência das expedições de que participou. A conversa pode ser direcionada a planejamento, estratégia, comunicação e trabalho em equipe.
 
 Também falamos sobre gestão da segurança em atividades de aventura, operações comerciais em trilhas e outros temas de esporte e turismo de aventura.

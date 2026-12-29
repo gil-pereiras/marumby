@@ -1,0 +1,14 @@
+---
+/** "Início / Capacitações / Escalada em rocha". O último item é a página atual, sem link. */
+interface Props { itens?: [texto: string, href: string][]; aqui: string; grupo?: boolean }
+const { itens = [], aqui, grupo } = Astro.props;
+---
+
+<nav class="trilha" aria-label="Você está em">
+  <a href="/">Início</a> / {itens.map(([texto, href]) => <Fragment><a href={href}>{texto}</a> / </Fragment>)}<span aria-current={grupo ? undefined : 'page'}>{aqui}</span>
+</nav>
+
+<style>
+  .trilha { font-size: 1.1875rem; line-height: 1.5; }
+  a { text-underline-offset: 3px; }
+</style>

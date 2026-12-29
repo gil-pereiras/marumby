@@ -2,10 +2,11 @@
 import { Image } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import CartaoAtividade from '../../components/CartaoAtividade.astro';
+import Trilha from '../../components/Trilha.astro';
+import Leque from '../../components/Leque.astro';
 import ListaAgenda from '../../components/ListaAgenda.astro';
 import { proximas } from '../../lib/agenda';
-import { slug, whats } from '../../lib/site';
+import { whats } from '../../lib/site';
 
 export async function getStaticPaths() {
   return (await getCollection('atividades')).map((item) => ({ params: { id: item.id }, props: { item } }));
@@ -16,19 +17,22 @@ const { Content } = await render(item);
 const turmas = (await proximas()).filter((t) => t.data.atividade?.id === item.id);
 const pontos = (o: CollectionEntry<'atividades'>) =>
   (o.data.tema === d.tema ? 3 : 0) + o.data.perfis.filter((p) => d.perfis.includes(p)).length;
-const parecidas = (await getCollection('atividades', (o) => o.id !== item.id)).sort((a, b) => pontos(b) - pontos(a) || a.data.ordem - b.data.ordem).slice(0, 3);
+const outras = (await getCollection('atividades', (o) => o.id !== item.id)).sort((a, b) => a.data.ordem - b.data.ordem);
+// As três mais parecidas na frente, depois as demais na ordem do catálogo
+const proximasDela = [...outras].sort((a, b) => pontos(b) - pontos(a)).slice(0, 3);
+const parecidas = [...new Set([...proximasDela, ...outras])];
 const fatos = [['Duração', d.duracao], ['Datas', d.datas], ['Local', d.local], ['Vagas', d.vagas], ['Equipe', d.equipe]].filter(([, v]) => v);
 const mensagem = `Olá! Tenho interesse em ${d.titulo} e gostaria de saber valores e datas.`;
 ---
 
-<Base titulo={d.titulo} descricao={d.resumo} foto={d.foto} mensagem={mensagem}>
+<Base titulo={d.titulo} descricao={d.resumo} foto={d.foto}>
   <header class="capa">
     <div class="texto">
-      <p class="volta"><a href="/atividades/">Atividades</a> / <a href={`/atividades/?tema=${slug(d.tema)}`}>{d.tema}</a></p>
+      <Trilha itens={[['Capacitações', '/atividades/']]} aqui={d.tema} grupo />
       <h1>{d.titulo}</h1>
       <p class="lide">{d.resumo}</p>
       <div class="botoes">
-        <a class="botao amarelo" href={whats(mensagem)} target="_blank" rel="noopener">Consultar valores e datas</a>
+        <a class="botao amarelo" href={whats(mensagem)} target="_blank" rel="noopener">Consulte valores e datas</a>
       </div>
     </div>
     <Image src={d.foto} alt={d.fotoAlt} width={1200} loading="eager" fetchpriority="high" sizes="(max-width: 900px) 100vw, 50vw" style={`object-position:${d.foco}`} />
@@ -51,39 +55,38 @@ const mensagem = `Olá! Tenho interesse em ${d.titulo} e gostaria de saber valor
   {(d.inclui.length > 0 || d.naoInclui.length > 0) && (
     <section class="faixa bruma">
       <div class="miolo inclui">
-        <div><h2>Está incluído</h2><ul>{d.inclui.map((x) => <li>{x}</li>)}</ul></div>
-        <div class="nao"><h2>Fica por sua conta</h2><ul>{d.naoInclui.map((x) => <li>{x}</li>)}</ul></div>
+        <div><h2>Incluso</h2><ul>{d.inclui.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="nao"><h2>Por sua conta</h2><ul>{d.naoInclui.map((x) => <li>{x}</li>)}</ul></div>
       </div>
     </section>
   )}
 
   <section class="faixa"><div class="miolo">
     <h2 class="datas">Veja também</h2>
-    <ul class="grade">{parecidas.map((p) => <li><CartaoAtividade item={p} /></li>)}</ul>
+    <Leque itens={parecidas} rotulo="Outras capacitações e palestras" />
   </div></section>
 </Base>
 
 <style>
   .capa { display: grid; grid-template-columns: 1fr 1fr; background: var(--mata); color: #fff; }
-  .capa .texto { display: flex; flex-direction: column; justify-content: center; align-items: start; gap: 22px; padding: 56px clamp(24px, 4vw, 64px) 56px var(--lado); }
+  .capa .texto { display: flex; flex-direction: column; justify-content: center; align-items: start; gap: 22px; padding: var(--bl) clamp(24px, 4vw, 64px) var(--bl) var(--lado); }
   .capa h1 { color: #fff; font-size: clamp(2.3rem, 4.4vw, 3.7rem); }
-  .capa :global(img) { width: 100%; height: 100%; min-height: min(68vh, 600px); max-height: 760px; object-fit: cover; }
+  .capa :global(img) { width: 100%; height: 0; min-height: 100%; object-fit: cover; }
   .corpo { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px 80px; align-items: start; }
   aside { position: sticky; top: 100px; padding: 10px 26px; background: var(--bruma); border-radius: 6px; }
   dl { margin: 0; } dl div { padding: 14px 0; border-top: 1px solid var(--linha); } dl div:first-child { border: 0; }
   dt { font-weight: 700; color: var(--mata); } dd { margin: 0; }
   .pontos { columns: 2 260px; column-gap: 40px; } .pontos li { break-inside: avoid; }
-  .datas { margin-bottom: 28px; }
+  .datas { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--linha); }
   .inclui { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; }
   .inclui h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 14px; }
   .inclui li { position: relative; padding: 11px 0 11px 34px; border-top: 1px solid var(--linha); }
   .inclui li::before { content: ''; position: absolute; left: 4px; top: 17px; width: 7px; height: 13px; border: solid var(--folha); border-width: 0 3px 3px 0; rotate: 42deg; }
   .inclui .nao li::before { left: 0; top: 24px; width: 16px; height: 0; border-width: 0 0 3px; border-color: var(--noite); rotate: none; }
-  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; }
   @media (max-width: 900px) {
     .capa, .corpo, .inclui { grid-template-columns: 1fr; }
     .capa :global(img) { min-height: 0; height: 60vw; }
-    .capa .texto { padding: 36px var(--lado); }
+    .capa .texto { padding-right: var(--lado); }
     aside { position: static; grid-row: 1; }
   }
 </style>

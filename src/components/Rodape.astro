@@ -4,6 +4,9 @@ import { menu, site, whats } from '../lib/site';
 ---
 
 <footer class="escura">
+  <a class="ao-topo baixo" href="#conteudo" aria-label="Volte ao topo da página">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4.5M5 11.5l7-7 7 7" /></svg>
+  </a>
   <div class="miolo">
     <div class="alto">
       <div class="quem">
@@ -30,8 +33,34 @@ import { menu, site, whats } from '../lib/site';
   </div>
 </footer>
 
+<script>
+  // A seta aparece quando o rodapé entra na tela
+  const rodape = document.querySelector<HTMLElement>('footer')!;
+  const seta = rodape.querySelector<HTMLElement>('.ao-topo')!;
+  let quadro = 0;
+  const mede = () => {
+    quadro = 0;
+    const topo = rodape.getBoundingClientRect().top;
+    const sobra = document.documentElement.scrollHeight - innerHeight;
+    if (topo > innerHeight || sobra < 80) seta.classList.add('baixo');
+    else if (rodape.offsetHeight < innerHeight - 105 ? sobra - scrollY < 24 : topo < innerHeight - 110) seta.classList.remove('baixo');
+  };
+  const agenda = () => { quadro ||= requestAnimationFrame(mede); };
+  addEventListener('scroll', agenda, { passive: true });
+  addEventListener('resize', agenda);
+  new ResizeObserver(agenda).observe(document.body);
+  seta.addEventListener('click', (e) => {
+    e.preventDefault();
+    const conteudo = document.getElementById('conteudo')!;
+    conteudo.tabIndex = -1;
+    conteudo.style.outline = 'none';
+    conteudo.focus({ preventScroll: true });
+    scrollTo({ top: 0 });
+  });
+</script>
+
 <style>
-  footer { padding: clamp(48px, 6vw, 84px) var(--lado) 100px; font-size: 1.0625rem; }
+  footer { position: relative; padding: max(var(--bl), 48px) var(--lado) 19px; font-size: 1.0625rem; }
   .alto { display: grid; grid-template-columns: 1.6fr 1fr 1.3fr 1.4fr; gap: 40px; }
   .quem { display: grid; gap: 18px; align-content: start; }
   .quem p { max-width: 24em; }
@@ -39,6 +68,11 @@ import { menu, site, whats } from '../lib/site';
   nav a, .alto div:not(.quem) > a { display: block; width: fit-content; padding: 6px 0; text-decoration: none; }
   nav a:hover, .alto div:not(.quem) > a:hover { text-decoration: underline; }
   address { font-style: normal; line-height: 1.7; }
+  .ao-topo { position: absolute; top: -30px; right: var(--lado); z-index: 2; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--sol); transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s; }
+  .ao-topo svg { transition: translate 0.2s; }
+  .ao-topo:hover svg { translate: 0 -3px; }
+  .ao-topo:focus-visible { outline: 3px solid var(--noite); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+  .ao-topo.baixo:not(:focus-visible) { translate: 0 110px; opacity: 0; pointer-events: none; }
   .fim { margin-top: 48px; padding-top: 20px; border-top: 1px solid #ffffff2e; font-size: 0.9375rem; color: #bcd3ca; }
   @media (max-width: 900px) { .alto { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .alto { grid-template-columns: 1fr; gap: 28px; } }

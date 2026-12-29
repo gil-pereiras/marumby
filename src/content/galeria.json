@@ -73,7 +73,7 @@
     "id": "acampamento-mckinley-1996",
     "foto": "../assets/fotos/acampamento-mckinley-1996.jpg",
     "legenda": "Acampamento Dead Valley, McKinley, maio de 1996",
-    "credito": "Arquivo Nativo",
+    "credito": "Arquivo “Nativo”",
     "categoria": "Expedições"
   },
   {
@@ -262,7 +262,7 @@
     "id": "arvores-do-portal",
     "foto": "../assets/fotos/arvores-do-portal.jpg",
     "legenda": "Árvores do portal, Anhangava, Quatro Barras/PR",
-    "credito": "Arquivo Nativo",
+    "credito": "Arquivo “Nativo”",
     "categoria": "Natureza e vivências"
   }
 ]

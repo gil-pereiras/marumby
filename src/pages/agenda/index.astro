@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ListaAgenda from '../../components/ListaAgenda.astro';
+import Trilha from '../../components/Trilha.astro';
 import PedirData from '../../components/PedirData.astro';
-import { proximas } from '../../lib/agenda';
+import { linha, todas } from '../../lib/agenda';
 import { site } from '../../lib/site';
-const turmas = await proximas();
+const turmas = await todas();
+const visiveis = 5; // por vez; as mais antigas ficam em "Cinco anteriores"
+// Enquanto não há turma cadastrada, a página explica quando cada atividade costuma acontecer.
 const ritmos = [
   ['Dia de Montanha e Dia de Escalada', 'Na data que você combinar, às 8h30', '/atividades/?perfil=iniciante'],
   ['Iniciação ao Montanhismo e Escalada em Rocha Básico', '2 dias de teoria e 2 de prática, ou 4 noites e 2 dias', '/atividades/?perfil=iniciante'],
@@ -16,15 +18,32 @@ const ritmos = [
 
 <Base titulo="Agenda" descricao="Próximas turmas, dias de montanha e cursos da Marumby. Escolha uma data ou peça a sua.">
   <header class="topo sol"><div class="miolo">
+    <Trilha aqui="Agenda" />
     <h1>Agenda</h1>
-    <p class="lide">Entre em uma turma ou monte a sua: com o grupo formado, a data é sua.</p>
+    <p class="lide">Entre em uma turma ou monte a sua: com o grupo formado, a data é sua.<br /> Também agendamos consultorias e palestras.</p>
   </div></header>
-  {turmas.length > 0 && <section class="faixa"><div class="miolo"><h2 class="t">Próximas turmas</h2><ListaAgenda itens={turmas} /></div></section>}
   <section class="faixa">
     <div class="miolo dois">
       <div>
         <h2 class="t">Quando acontece</h2>
-        <ul>{ritmos.map(([a, b, l]) => <li><a href={l}><h3>{a}</h3><p>{b}</p></a></li>)}</ul>
+        {turmas.length === 0 ? <ul>{ritmos.map(([a, b, l]) => <li><a href={l}><h3>{a}</h3><p>{b}</p></a></li>)}</ul> : (
+          <Fragment>
+            <p class="exemplo">Acompanhe os nossos próximos eventos</p>
+            <ul id="eventos" data-visiveis={visiveis}>
+              {turmas.map((t, i) => {
+                const Caixa = t.data.atividade ? 'a' : 'div';
+                return <li hidden={i < turmas.length - visiveis}><Caixa href={t.data.atividade && `/atividades/${t.data.atividade.id}/`}><h3>{t.data.titulo}</h3><p>{linha(t)}</p></Caixa></li>;
+              })}
+            </ul>
+            {turmas.length > visiveis && (
+              <nav class="passa" aria-label="Mais agendas">
+                <button type="button" data-passo="1">Cinco anteriores</button>
+                <button type="button" data-passo="-1" aria-disabled="true">Próximas cinco</button>
+                <span class="so-leitor" role="status"></span>
+              </nav>
+            )}
+          </Fragment>
+        )}
         <p class="nota">Turmas avulsas também são divulgadas no <a href={`${site.facebook}/events/`} target="_blank" rel="noopener">Facebook</a> e no <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>.</p>
       </div>
       <div class="caixa" id="pedir"><h2>Peça uma data</h2><PedirData /></div>
@@ -32,12 +51,49 @@ const ritmos = [
   </section>
 </Base>
 
+<script>
+  const nav = document.querySelector<HTMLElement>('.passa');
+  const ul = document.getElementById('eventos');
+  if (nav && ul) {
+    const itens = [...ul.children] as HTMLElement[]; // da mais antiga para a mais recente
+    const visiveis = Number(ul.dataset.visiveis);
+    const botoes = [...nav.querySelectorAll('button')];
+    const ultima = Math.ceil(itens.length / visiveis) - 1;
+    let pagina = 0;
+    const mostra = () => {
+      const fim = itens.length - pagina * visiveis;
+      const ini = Math.max(0, fim - visiveis);
+      const altura = ul.offsetHeight;
+      itens.forEach((li, i) => (li.hidden = i < ini || i >= fim));
+      // Na página incompleta a lista guarda a altura, para os botões não saírem do lugar
+      ul.style.minHeight = fim - ini < visiveis ? `${altura}px` : '';
+      botoes.forEach((b) => {
+        const v = pagina + Number(b.dataset.passo);
+        b.setAttribute('aria-disabled', String(v < 0 || v > ultima));
+      });
+      nav.querySelector('[role=status]')!.textContent = `Agendas ${ini + 1} a ${fim} de ${itens.length}`;
+    };
+    nav.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest('button');
+      if (!b || b.getAttribute('aria-disabled') === 'true') return;
+      pagina += Number(b.dataset.passo);
+      mostra();
+    });
+  }
+</script>
+
 <style>
   .t { margin-bottom: 24px; }
   .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; align-items: start; }
-  li a { display: grid; gap: 4px; padding: 18px 0; border-top: 1px solid var(--linha); text-decoration: none; }
+  .exemplo { margin: 10px 0 18px; }
+  li > * { display: grid; gap: 4px; padding: 18px 0; border-top: 1px solid var(--linha); text-decoration: none; }
   li a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
-  .nota { padding-top: 18px; border-top: 1px solid var(--linha); }
+  .nota { margin-top: 25px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 17px; }
+  @media (min-width: 1024px) { .nota { white-space: nowrap; } }
+  .passa { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+  .passa button { min-height: 44px; padding: 8px 18px; border: 2px solid var(--folha); border-radius: 6px; background: #fff; color: var(--mata); font: 700 1.0625rem/1.3 var(--texto); cursor: pointer; }
+  .passa button:hover { background: var(--bruma); }
+  .passa button[aria-disabled='true'] { border-color: #c9d6d0; color: #66756f; background: #fff; cursor: default; }
   .caixa { display: grid; gap: 24px; padding: clamp(22px, 3vw, 40px); background: var(--bruma); border-radius: 6px; }
   @media (max-width: 900px) { .dois { grid-template-columns: 1fr; } }
 </style>

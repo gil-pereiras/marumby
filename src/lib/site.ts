@@ -13,8 +13,8 @@ export const site = {
 };
 
 export const menu = [
-  { href: '/atividades/', texto: 'Atividades' },
   { href: '/consultoria/', texto: 'Consultoria' },
+  { href: '/atividades/', texto: 'Capacitações' },
   { href: '/agenda/', texto: 'Agenda' },
   { href: '/galeria/', texto: 'Galeria' },
   { href: '/sobre/', texto: 'Sobre' },
@@ -25,7 +25,7 @@ export const perfis = {
   iniciante: { filtro: 'Estou começando', frase: 'Nunca subi uma montanha', texto: 'Um dia guiado ou um curso básico, a partir dos 7 anos.' },
   praticante: { filtro: 'Já pratico', frase: 'Já pratico e quero evoluir', texto: 'Aperfeiçoamento, autorresgate, gelo e primeiros socorros.' },
   condutor: { filtro: 'Conduzo grupos', frase: 'Conduzo grupos na natureza', texto: 'Formação de condutores, técnicas verticais, busca e resgate.' },
-  corporacao: { filtro: 'Parque, empresa ou grupo', frase: 'Represento um parque, uma empresa ou um grupo', texto: 'Busca e resgate, resgate com cordas e palestras.' },
+  corporacao: { filtro: 'Parque, empresa ou grupo', frase: 'Represento uma instituição', texto: 'Busca e resgate, resgate com cordas e palestras.' },
 } as const;
 
 /** "Escalada em rocha" → "escalada-em-rocha", para os filtros no endereço da página. */
@@ -41,9 +41,12 @@ export const dataLonga = (d: Date) =>
   d.toLocaleDateString('pt-BR', { ...fuso, day: 'numeric', month: 'long', year: 'numeric' });
 export const mesAno = (d: Date) => d.toLocaleDateString('pt-BR', { ...fuso, month: 'long', year: 'numeric' });
 export const iso = (d: Date) => d.toISOString().slice(0, 10);
+/** 13/03 - 21/03, como aparece na página da agenda. */
+export const diaMes = (d: Date) => d.toLocaleDateString('pt-BR', { ...fuso, day: '2-digit', month: '2-digit' });
 export const periodo = (inicio: Date, fim?: Date) => {
   if (!fim || iso(fim) === iso(inicio)) return dataLonga(inicio);
   const mesmoMes = iso(fim).slice(0, 7) === iso(inicio).slice(0, 7);
   return `${mesmoMes ? inicio.getUTCDate() : dataLonga(inicio)} a ${dataLonga(fim)}`;
 };
-export const minutos = (texto = '') => Math.max(1, Math.round(texto.split(/\s+/).length / 200));
+/** Tempo de leitura a 200 palavras por minuto; marcas de lista e títulos não contam. */
+export const minutos = (texto = '') => Math.max(1, Math.round((texto.match(/\S*[\p{L}\p{N}]\S*/gu)?.length ?? 0) / 200));
