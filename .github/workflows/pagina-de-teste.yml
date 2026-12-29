@@ -1,0 +1,43 @@
+# Põe a versão de aprovação no GitHub Pages a cada mudança no ramo principal.
+# Precisa de Settings > Pages > Source: GitHub Actions.
+name: Página de teste
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pagina-de-teste
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env:
+          ENDERECO_DE_TESTE: ${{ steps.pages.outputs.base_url }}
+          EXEMPLOS: '1' # mostra as datas fictícias da agenda
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: pagina
+        uses: actions/deploy-pages@v5
