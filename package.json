@@ -1,0 +1,24 @@
+{
+  "name": "marumby-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/alegreya-sans": "^6.0.1",
+    "@fontsource/chau-philomene-one": "^6.0.0",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

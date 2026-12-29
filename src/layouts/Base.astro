@@ -1,0 +1,75 @@
+---
+import '@fontsource/chau-philomene-one/latin-400.css';
+import '@fontsource/alegreya-sans/latin-400.css';
+import '@fontsource/alegreya-sans/latin-700.css';
+import '../styles/global.css';
+import tituloWoff from '@fontsource/chau-philomene-one/files/chau-philomene-one-latin-400-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import Cabeca from '../components/Cabeca.astro';
+import Rodape from '../components/Rodape.astro';
+import padrao from '../assets/fotos/conjunto-marumbi.jpg';
+import { site } from '../lib/site';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  foto?: ImageMetadata;
+  semIndice?: boolean;
+}
+const { titulo, descricao = site.descricao, foto = padrao, semIndice } = Astro.props;
+const cheio = titulo ? `${titulo} | ${site.nome}` : `${site.nome} | Escola de montanhismo na Serra do Mar do Paraná`;
+const url = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: foto, width: 1200, height: 630, fit: 'cover', format: 'jpg', layout: 'none' });
+const empresa = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'SportsActivityLocation'],
+  name: site.nome,
+  url: Astro.site?.href,
+  description: site.descricao,
+  telephone: '+55 41 99119-6727',
+  email: site.email,
+  foundingDate: '2001',
+  taxID: site.cnpj,
+  image: new URL(og.src, Astro.site).href,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Rua Argemiro F. da Cruz, 540, Borda do Campo',
+    addressLocality: 'Quatro Barras',
+    addressRegion: 'PR',
+    postalCode: '83420-000',
+    addressCountry: 'BR',
+  },
+  sameAs: [site.instagram, site.facebook],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{cheio}</title>
+    <meta name="description" content={descricao} />
+    {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={tituloWoff} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#fbca27" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={titulo ?? site.nome} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(empresa)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pule para o conteúdo</a>
+    <Cabeca />
+    <main id="conteudo"><slot /></main>
+    <Rodape />
+  </body>
+</html>

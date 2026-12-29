@@ -1,0 +1,100 @@
+[
+  {
+    "id": "m01",
+    "ano": 1982,
+    "titulo": "Primeiro curso de escalada",
+    "texto": "“Nativo” conhece o Clube Paranaense de Montanhismo, onde conclui o curso básico de escalada em rocha.",
+    "tipo": "Escola"
+  },
+  {
+    "id": "m02",
+    "ano": 1996,
+    "titulo": "Fundação do COSMO",
+    "texto": "“Nativo” participa da criação do Corpo de Socorro em Montanha, do qual é voluntário até hoje.",
+    "tipo": "Conservação e resgate"
+  },
+  {
+    "id": "m03",
+    "ano": 1996,
+    "titulo": "Cáucaso e Denali",
+    "texto": "Primeira expedição brasileira ao Cáucaso, na Rússia, e primeira brasileira em estilo alpino ao Denali, no Alasca.",
+    "tipo": "Expedições"
+  },
+  {
+    "id": "m04",
+    "ano": 1998,
+    "titulo": "Face Sul do Aconcágua",
+    "texto": "Expedição brasileira à parede sul da montanha mais alta das Américas.",
+    "tipo": "Expedições"
+  },
+  {
+    "id": "m05",
+    "ano": 2000,
+    "titulo": "Gelo na Patagônia",
+    "texto": "Começa a parceria com a Andes Ascensiones nos cursos do Cerro Tronador, em Bariloche.",
+    "tipo": "Escola"
+  },
+  {
+    "id": "m06",
+    "ano": 2001,
+    "titulo": "Nasce a Marumby",
+    "texto": "A escola de montanhismo é formalizada. A Junta Comercial resistia a aceitar a palavra montanhismo na razão social.",
+    "tipo": "Escola"
+  },
+  {
+    "id": "m07",
+    "ano": 2004,
+    "titulo": "Sócia-fundadora da ABETA",
+    "texto": "A Marumby está entre as empresas que criam a associação brasileira de ecoturismo e turismo de aventura.",
+    "tipo": "Escola"
+  },
+  {
+    "id": "m08",
+    "ano": 2005,
+    "titulo": "Simone entra na sociedade",
+    "texto": "Simone Gonçalves Rodrigues passa a ser sócia da Marumby.",
+    "tipo": "Escola"
+  },
+  {
+    "id": "m09",
+    "ano": 2007,
+    "titulo": "Conduta Consciente",
+    "texto": "Termo de compromisso com o Ministério do Meio Ambiente para divulgar a campanha de mínimo impacto.",
+    "tipo": "Conservação e resgate"
+  },
+  {
+    "id": "m10",
+    "ano": 2008,
+    "titulo": "Sede na Borda do Campo",
+    "texto": "A Marumby se instala em Quatro Barras, na base do Campo Escola de Montanha Anhangava.",
+    "tipo": "Escola"
+  },
+  {
+    "id": "m11",
+    "ano": 2008,
+    "titulo": "Pilar Norte do Fitz Roy",
+    "texto": "Primeira repetição de uma via no Pilar Norte, pela face oeste, na Patagônia.",
+    "tipo": "Expedições"
+  },
+  {
+    "id": "m12",
+    "ano": 2009,
+    "titulo": "Adoção da trilha do Anhangava",
+    "texto": "A trilha principal entra no Programa Adote uma Montanha, com mapeamento e cuidado dos pontos críticos.",
+    "tipo": "Conservação e resgate"
+  },
+  {
+    "id": "m13",
+    "ano": 2012,
+    "titulo": "Fitz Roy pela face oeste",
+    "texto": "“Nativo” volta à Patagônia e escala o Fitz Roy.",
+    "tipo": "Expedições"
+  },
+  {
+    "id": "m14",
+    "ano": 2015,
+    "titulo": "Cume do Denali",
+    "texto": "Ascensão pela rota normal, no Alasca.",
+    "tipo": "Expedições"
+  }
+]

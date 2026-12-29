@@ -1,0 +1,334 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ListaAgenda from '../components/ListaAgenda.astro';
+import macico from '../assets/marca/macico.png';
+import { proximas } from '../lib/agenda';
+import { textosPublicados } from '../lib/conteudo';
+import { minutos, perfis, whats } from '../lib/site';
+
+const cenas = [
+  { id: 'dia-de-montanha', cor: 'sol' },
+  { id: 'escalada-em-rocha-basico', cor: 'mata' },
+  { id: 'glaciar-e-escalada-em-gelo', cor: 'noite' },
+  { id: 'conducao-de-grupos-na-natureza', cor: 'bruma' },
+];
+const destaques = await Promise.all(cenas.map(async (c) => ({ ...c, item: (await getEntry('atividades', c.id))! })));
+const turmas = (await proximas()).slice(0, 4);
+const textos = await textosPublicados();
+const duvidas = [
+  ['Preciso ter experiência?', 'Não. O Dia de Montanha, o Dia de Escalada, a Iniciação ao Montanhismo e a Escalada em Rocha Básico são feitos para quem tem pouca ou nenhuma experiência.'],
+  ['Crianças podem participar?', 'Sim, a partir de 7 anos nos dias de montanha e de escalada, acompanhadas do pai ou da mãe. Menores de 18 anos desacompanhados precisam de autorização por escrito.'],
+  ['Preciso comprar equipamento?', 'Para começar, não. O equipamento de segurança está incluído nas atividades para iniciantes. Em cada página você encontra o que está incluído e o que levar.'],
+  ['Tem seguro?', 'Sim. Todas as atividades práticas incluem seguro contra acidentes pessoais.'],
+  ['Quanto custa?', 'O valor depende da atividade, do local e do tamanho do grupo. Mande uma mensagem dizendo o que você quer fazer e quantas pessoas vão, e a gente responde com a proposta.'],
+  ['Vocês dão cursos fora do estado do Paraná?', 'Sim. Cursos como o PAARE, a formação de condutores e a de grupos de busca e resgate já aconteceram em vários estados. O local é definido com quem organiza.'],
+];
+---
+
+<Base>
+  <section class="abre-site">
+    <div class="miolo">
+      <h1>Escola de montanhismo na Serra do Mar do Paraná</h1>
+      <div>
+        <p class="lide">Desde 2001 formamos montanhistas, condutores e equipes de resgate, com foco na prevenção de acidentes e na consciência ecológica.</p>
+        <div class="botoes">
+          <a class="botao" href="/agenda/">Veja a agenda</a>
+          <a class="botao vazado" href={whats()} target="_blank" rel="noopener">Fale no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="serra"><Image src={macico} alt="Conjunto Marumbi, em Morretes, com as mesmas montanhas desenhadas na logo da Marumby" layout="full-width" quality={62} loading="eager" fetchpriority="high" /></div>
+  </section>
+
+  <section class="faixa escura caminhos">
+    <div class="miolo">
+      <h2>Por onde você quer começar?</h2>
+      <ul>
+        {Object.entries(perfis).map(([id, p]) => (
+          <li><a href={`/atividades/?perfil=${id}`}><strong>{p.frase}</strong><span>{p.texto}</span><i aria-hidden="true">→</i></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="faixa escura destaque">
+    <div class="miolo">
+      <div>
+        <h2>Consultoria em gestão da segurança</h2>
+        <div class="botoes">
+          <a class="botao" href="/consultoria/">Conheça a consultoria</a>
+          <a class="botao vazado" href={whats('Olá! Gostaria de conversar sobre consultoria de gestão da segurança.')} target="_blank" rel="noopener">Fale sobre o seu projeto</a>
+        </div>
+      </div>
+      <div>
+        <p class="lide">Atendemos órgãos públicos, áreas protegidas, operadores, hotéis-fazenda e parques de aventura que querem implantar ou adequar atividades na natureza.</p>
+        <ul>
+          <li>Inventário de perigos e riscos</li>
+          <li>Padronização de procedimentos e registros</li>
+          <li>Treinamento da equipe</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa segura">
+    <div class="miolo">
+      <h2>Aventura Segura</h2>
+      <div>
+        <p class="lide">Montanhismo, escalada em rocha e gelo, primeiros socorros, condução de grupos, busca e resgate. Tudo com a prevenção de acidentes em primeiro lugar.</p>
+        <a class="seta" href="/atividades/">Veja todas as atividades</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cenas" aria-label="Atividades em destaque">
+    {destaques.map(({ item, cor }, i) => (
+      <article class={cor} style={`--i:${i}`}>
+        <div class="texto">
+          <h2>{item.data.titulo.split(':').pop()?.trim()}</h2>
+          <p class="lide">{item.data.resumo}</p>
+          <dl>
+            <div><dt>Duração</dt><dd>{item.data.duracao}</dd></div>
+            {item.data.vagas && <div><dt>Grupo</dt><dd>{item.data.vagas}</dd></div>}
+            {item.data.datas && <div><dt>Datas</dt><dd>{item.data.datas}</dd></div>}
+          </dl>
+          <a class="seta" href={`/atividades/${item.id}/`}>Conheça a atividade</a>
+        </div>
+        <Image src={item.data.foto} alt={item.data.fotoAlt} width={1000} sizes="(max-width: 800px) 100vw, 52vw" />
+      </article>
+    ))}
+  </section>
+
+  <section class="faixa">
+    <div class="miolo">
+      <h2 class="agenda">Agenda</h2>
+      {turmas.length > 0 ? (
+        <Fragment>
+          <ListaAgenda itens={turmas} />
+          <p class="fecho"><a class="seta" href="/agenda/">Veja a agenda e peça uma data</a></p>
+        </Fragment>
+      ) : (
+        <ul class="ritmo">
+          <li><strong>Você escolhe o dia</strong><p>Dia de Montanha e Dia de Escalada saem na data combinada com você, às 8h30, na Borda do Campo.</p></li>
+          <li><strong>Turmas com 32 horas</strong><p>Os cursos básicos ocupam dois dias de teoria e dois de prática, ou quatro noites e dois dias.</p></li>
+          <li><strong>Gelo em fevereiro</strong><p>O curso no Cerro Tronador, em Bariloche, acontece todo ano no verão.</p><p class="fecho"><a class="seta" href="/agenda/">Veja a agenda e peça uma data</a></p></li>
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="faixa sol historia">
+    <div class="miolo">
+      <h2>O nome vem da montanha</h2>
+      <div>
+        <p class="lide">A Marumby foi criada por Ronaldo Franzen, o “Nativo”, e leva o nome do Conjunto Marumbi, onde ele começou no montanhismo por influência dos pais. A sede fica em Quatro Barras, na base do Anhangava.</p>
+        <a class="seta" href="/sobre/">Conheça a história e a equipe</a>
+      </div>
+      <dl>
+        <div><dt>+ de 1.000</dt><dd>pessoas em atividades <br />de montanhismo desde 2001</dd></div>
+        <div><dt>+ de 40</dt><dd>instituições atendidas com <br />capacitações e palestras</dd></div>
+        <div><dt>10</dt><dd>estados atendidos, <br />além do Distrito Federal</dd></div>
+        <div><dt>6</dt><dd>grupos voluntários de busca <br />e salvamento capacitados</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="faixa bruma">
+    <div class="miolo duvidas">
+      <div>
+        <h2>Antes de subir</h2>
+        <p>As atividades seguem uma política de segurança baseada na norma ABNT NBR ISO 21101, de gestão da segurança no turismo de aventura.</p>
+        <a class="seta" href="/sobre/#seguranca">Leia a política de segurança</a>
+      </div>
+      <div>{duvidas.map(([p, r]) => <details name="duvidas"><summary>{p}</summary><p>{r}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="miolo leituras">
+      <div><h2>Leituras</h2><a class="seta" href="/blog/">Veja o blog e a biblioteca</a></div>
+      <ul>
+        {textos.slice(0, 4).map((t) => <li><a href={`/blog/${t.id}/`}><span>{t.data.categoria}</span><h3>{t.data.titulo}</h3><span>[{minutos(t.body)}&nbsp;min]</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Os quatro números giram até o valor quando aparecem na tela
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    const novo = (classe: string, texto = '') => {
+      const s = document.createElement('span');
+      s.className = classe;
+      s.textContent = texto;
+      return s;
+    };
+    const prontos = new Map<HTMLElement, string>();
+    const termina = (dt: HTMLElement) => {
+      const texto = prontos.get(dt);
+      if (!texto) return;
+      prontos.delete(dt);
+      olho.unobserve(dt);
+      dt.textContent = texto;
+    };
+    const olho = new IntersectionObserver((vistos) => vistos.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      const dt = target as HTMLElement;
+      olho.unobserve(dt);
+      const giros = [...dt.querySelectorAll('.fita')].map((f, i) => f.animate(
+        [{ transform: 'none' }, { transform: `translateY(-${f.childElementCount - 1}em)` }],
+        { duration: 1700 + 300 * i, easing: 'cubic-bezier(.2,.6,.2,1)', fill: 'forwards' },
+      ).finished);
+      Promise.all(giros).then(() => termina(dt), () => termina(dt));
+    }), { threshold: 0.9 });
+    document.querySelectorAll<HTMLElement>('.historia dt').forEach((dt) => {
+      const texto = dt.textContent!;
+      const vista = novo('gira');
+      vista.setAttribute('aria-hidden', 'true');
+      for (const c of texto) {
+        if (!/\d/.test(c)) { vista.append(c); continue; }
+        const casa = novo('casa', c);
+        const fita = novo('fita');
+        for (let n = 0; n <= 20 + Number(c); n++) fita.append(novo('', String(n % 10)));
+        casa.append(fita);
+        vista.append(casa);
+      }
+      prontos.set(dt, texto);
+      dt.replaceChildren(novo('so-leitor', texto), vista);
+      olho.observe(dt);
+    });
+    addEventListener('beforeprint', () => [...prontos.keys()].forEach(termina));
+  }
+</script>
+
+<style>
+  .abre-site { background: var(--sol); overflow: hidden; }
+  .abre-site .miolo { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px 64px; align-items: end; padding: var(--bl) var(--lado) 0; max-width: calc(1240px + 2 * var(--lado)); position: relative; z-index: 1; }
+  .abre-site .lide { margin-bottom: 25px; }
+  /* o pé dos botões fica na linha de base do título */
+  @media (min-width: 801px) { .abre-site .miolo > div { margin-bottom: calc(clamp(2.6rem, 6vw, 4.75rem) * 0.18); } }
+  .serra { margin-top: clamp(20px, 1vw, 24px); position: relative; }
+  .serra :global(img) { width: 100%; height: clamp(300px, 50vw, 780px); object-fit: cover; object-position: 50% 0; }
+  .serra::after { content: ''; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(#0c3a3300, var(--fundo-mata)); }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .abre-site .miolo { animation: afunda linear both; animation-timeline: scroll(); animation-range: 0 700px; }
+      @keyframes afunda { to { transform: translateY(150px); } }
+      .serra { z-index: 2; }
+    }
+  }
+
+  .caminhos ul { margin-top: 28px; }
+  .caminhos li a { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) auto; gap: 6px 32px; align-items: center; padding: 22px 0; border-top: 1px solid #ffffff40; text-decoration: none; transition: padding 0.2s, color 0.2s; }
+  .caminhos li:last-child a { border-bottom: 1px solid #ffffff40; }
+  .caminhos strong { font: 400 clamp(1.5rem, 2.8vw, 2.2rem)/1.1 var(--titulo); color: #fff; }
+  .caminhos i { font-style: normal; font-size: 1.6rem; color: var(--sol); }
+  .caminhos a:hover { padding-left: 16px; }
+  .caminhos a:hover strong { color: var(--sol); }
+
+  .destaque { background: var(--noite); color: #fff; }
+  .destaque .miolo { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px 64px; align-items: start; }
+  .destaque h2 { color: var(--sol); }
+  .destaque .botoes { margin-top: 25px; }
+  .destaque .vazado { background: none; border-color: #fff; color: #fff; }
+  .destaque .vazado:hover { background: #fff; color: var(--noite); }
+  .destaque .lide { margin-bottom: 26px; }
+  .destaque li { padding: 16px 0; border-top: 1px solid #ffffff40; font: 400 clamp(1.4rem, 2.1vw, 1.7rem)/1.15 var(--titulo); }
+  .destaque li:last-child { border-bottom: 1px solid #ffffff40; }
+
+  .segura .miolo { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px 64px; }
+  .segura .lide { margin-bottom: 20px; }
+  .segura .seta { display: inline-block; margin-top: 5px; }
+  /* No computador o link fica embaixo do título */
+  @media (min-width: 901px) {
+    .segura .miolo { grid-template-rows: auto 1fr; align-items: start; }
+    .segura .miolo > div { display: contents; }
+    .segura .lide { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+    .segura .seta { grid-area: 2 / 1; justify-self: start; }
+  }
+
+  .cenas article { position: sticky; top: calc(71px + var(--i) * 14px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 625px; }
+  .cenas :global(img) { width: 100%; height: 0; min-height: 100%; object-fit: cover; }
+  .cenas .texto { display: flex; flex-direction: column; align-items: start; gap: 22px; padding: var(--bl) clamp(24px, 4vw, 64px) var(--bl) var(--lado); }
+  .cenas dl { display: grid; gap: 8px; margin: 0; width: 100%; }
+  .cenas dl div { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+  dt { font-weight: 700; } dd { margin: 0; }
+  .cenas .seta { margin-top: 3px; }
+  .cenas .mata, .cenas .noite { color: #fff; }
+  .cenas .mata { background: var(--mata); } .cenas .noite { background: var(--noite); }
+  .cenas :is(.mata, .noite) h2 { color: var(--sol); }
+  @media (min-width: 801px) {
+    .cenas .texto > :is(.lide, dl) { margin-top: auto; }
+    /* foto e texto trocam de lado a cada atividade */
+    .cenas article:nth-of-type(even) > :global(img) { order: -1; }
+    .cenas article:nth-of-type(even) > .texto { padding-inline: clamp(24px, 4vw, 64px) var(--lado); }
+  }
+
+  .agenda { margin-bottom: 32px; }
+  .ritmo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .ritmo li { display: flex; flex-direction: column; padding-top: 18px; border-top: 4px solid var(--sol); }
+  .ritmo strong { display: block; margin-bottom: 8px; font: 400 1.7rem/1.1 var(--titulo); color: var(--noite); }
+  .fecho { margin-top: 25px; text-align: right; line-height: 1; }
+  .fecho .seta { display: inline-block; line-height: 1.55; }
+
+  .historia .miolo { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px 64px; }
+  .historia .seta { display: block; width: fit-content; margin-top: 25px; }
+  .historia dl { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 0; margin: 20px 0 0; }
+  .historia dt { position: relative; font: 400 clamp(2.6rem, 4.3vw, 3.9rem)/1 var(--titulo); text-align: center; white-space: nowrap; }
+  .historia dd { width: fit-content; margin: 6px auto 0; text-align: center; white-space: nowrap; }
+  /* linha de 1px entre os números, no meio do espaço entre eles */
+  .historia dl > div:nth-child(even) { position: relative; }
+  .historia dl > div:nth-child(even)::before { content: ''; position: absolute; top: 7px; left: 0; width: 1px; height: min(110px, 100% - 16px); background: var(--noite); }
+  @media (min-width: 1200px) {
+    .historia dl { display: flex; gap: 0; }
+    .historia dl > div { flex: none; }
+    .historia dl > div + div { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 1px 1fr auto; }
+    .historia dl > div + div::before { content: ''; position: static; grid-area: 1 / 2 / 3 / 3; height: min(110px, 100% - 16px); margin-top: 7px; background: var(--noite); }
+    .historia dl > div + div > :is(dt, dd) { grid-column: 4; }
+  }
+  /* números que giram: cada algarismo é uma fita de 0 a 9 */
+  .historia :global(.casa) { position: relative; display: inline-block; color: transparent; clip-path: inset(0 -0.04em); }
+  .historia :global(.fita) { position: absolute; inset: 0 -0.3em auto; color: var(--noite); will-change: transform; }
+  .historia :global(.fita span) { display: block; height: 1em; line-height: 1; text-align: center; }
+
+  .duvidas { display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px 72px; align-items: start; }
+  .duvidas > div:first-child { display: grid; gap: 18px; justify-items: start; }
+  .duvidas .seta { margin-top: 7px; }
+  details { border-top: 2px solid var(--folha); }
+  details:last-child { border-bottom: 2px solid var(--folha); }
+  summary { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font: 400 1.5rem/1.15 var(--titulo); color: var(--noite); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--folha); font-size: 1.8rem; line-height: 0.8; }
+  details[open] summary::after { content: '−'; }
+  details p { padding: 0 40px 22px 0; }
+
+  .leituras { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 72px; }
+  .leituras > div { display: grid; gap: 16px; align-content: start; justify-items: start; }
+  .leituras .seta { margin-top: 9px; }
+  .leituras > ul { margin-bottom: -20px; } /* o respiro do último item já conta na margem do bloco */
+  .leituras li a { display: grid; grid-template-columns: 170px 1fr auto; gap: 4px 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--linha); text-decoration: none; }
+  .leituras li a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+
+  @media (max-width: 800px) {
+    .abre-site .miolo, .destaque .miolo, .segura .miolo, .historia .miolo, .duvidas, .leituras { grid-template-columns: 1fr; }
+    .caminhos li a { grid-template-columns: 1fr auto; }
+    .caminhos span { grid-row: 2; }
+    .caminhos i { grid-row: 1 / 3; grid-column: 2; }
+    .ritmo { grid-template-columns: 1fr; }
+    .cenas article { grid-template-columns: 1fr; grid-template-rows: auto minmax(28vh, 1fr); min-height: max(100svh - 120px, 705px); }
+    .cenas :global(img) { height: 100%; min-height: 0; }
+    .cenas .texto { padding-right: var(--lado); gap: 16px; }
+    .cenas .seta { margin-top: 9px; }
+    .leituras li a { grid-template-columns: 1fr auto; }
+    .leituras h3 { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (max-width: 600px) {
+    .historia dl { grid-template-columns: 1fr; justify-items: center; gap: 20px; }
+    .historia dl > div:nth-child(even)::before { content: none; }
+  }
+  /* Tela baixa: as atividades rolam sem se sobrepor */
+  @media (max-height: 650px), (max-width: 800px) and (max-height: 740px) { .cenas article { position: relative; top: 0; } }
+  @media (max-width: 800px) and (max-height: 740px) { .cenas article { min-height: 0; } }
+</style>

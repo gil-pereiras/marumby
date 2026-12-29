@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dia, iso, mesAno, periodo, whats } from '../lib/site';
+interface Props { itens: CollectionEntry<'agenda'>[] }
+const { itens } = Astro.props;
+const dias = (inicio: Date, fim?: Date) => {
+  if (!fim || iso(fim) === iso(inicio)) return dia(inicio);
+  // Turma que atravessa o mês mostra o mês nas duas pontas: 28/04 a 02/05.
+  const curto = (d: Date) => (iso(inicio).slice(0, 7) === iso(fim).slice(0, 7) ? dia(d) : `${dia(d)}/${iso(d).slice(5, 7)}`);
+  return `${curto(inicio)} a ${curto(fim)}`;
+};
+const situacoes = { aberta: 'Inscrições abertas', 'ultimas-vagas': 'Últimas vagas', lotada: 'Turma lotada', cancelada: 'Cancelada' };
+---
+
+<ul class="turmas">
+  {itens.map(({ id, data: d }) => (
+    <li data-fim={iso(d.fim ?? d.inicio)} class={d.situacao}>
+      <p class="data"><strong>{dias(d.inicio, d.fim)}</strong><span>{mesAno(d.fim ?? d.inicio)}</span></p>
+      <div>
+        <h3>{d.atividade ? <a href={`/atividades/${d.atividade.id}/`}>{d.titulo}</a> : d.titulo}</h3>
+        <p>{d.local}{d.horario && `. ${d.horario}`}</p>
+      </div>
+      <p class="situacao">{situacoes[d.situacao]}</p>
+      <div class="acoes">
+        {(d.situacao === 'aberta' || d.situacao === 'ultimas-vagas') && (
+          <a class="botao" href={whats(`Olá! Quero me inscrever em ${d.titulo}, de ${periodo(d.inicio, d.fim)}.`)} target="_blank" rel="noopener">Peça sua inscrição</a>
+        )}
+        {d.situacao !== 'cancelada' && <a class="cal" href={`/agenda/${id}.ics`} download>Salve no calendário</a>}
+      </div>
+    </li>
+  ))}
+</ul>
+<p class="sem-turmas" hidden>Nenhuma turma aberta agora. <a href="/agenda/#pedir">Peça uma data</a> para o seu grupo.</p>
+
+<script>
+  const agora = new Date();
+  const hoje = `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, '0')}-${String(agora.getDate()).padStart(2, '0')}`;
+  document.querySelectorAll<HTMLElement>('.turmas [data-fim]').forEach((li) => {
+    if (li.dataset.fim! < hoje) li.remove();
+  });
+  document.querySelectorAll<HTMLElement>('.turmas').forEach((ul) => {
+    if (!ul.children.length) (ul.nextElementSibling as HTMLElement).hidden = false;
+  });
+</script>
+
+<style>
+  li { display: grid; grid-template-columns: 215px minmax(0, 1fr) auto auto; gap: 12px 32px; align-items: center; padding: 24px 0; border-top: 2px solid var(--noite); }
+  li:last-child { border-bottom: 2px solid var(--noite); }
+  .data strong { display: block; font: 400 2.3rem/1 var(--titulo); color: var(--noite); }
+  .situacao { font-weight: 700; }
+  .cancelada :is(h3, .data) { text-decoration: line-through; }
+  .acoes { display: grid; gap: 8px; justify-items: center; }
+  .cal { padding: 6px; font-size: 1rem; }
+  @media (max-width: 900px) { li { grid-template-columns: 1fr; } .acoes { display: flex; flex-wrap: wrap; } }
+</style>

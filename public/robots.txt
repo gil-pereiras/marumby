@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marumby.tur.br/sitemap-index.xml

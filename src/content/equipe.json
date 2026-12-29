@@ -1,0 +1,48 @@
+[
+  {
+    "id": "nativo",
+    "nome": "Ronaldo Franzen, o “Nativo”",
+    "papel": "Fundador e coordenador técnico",
+    "resumo": "Nas montanhas da Serra do Mar desde 1978. Participou da primeira expedição brasileira ao Cáucaso e da primeira brasileira em estilo alpino ao Denali, ambas em 1996, da expedição à Face Sul do Aconcágua em 1998 e escalou o Fitz Roy pela face oeste em 2012. É um dos fundadores do COSMO, o Corpo de Socorro em Montanha.",
+    "ordem": 1,
+    "foto": "../assets/equipe/nativo.jpg"
+  },
+  {
+    "id": "alexandre-lorenzetto",
+    "nome": "Alexandre Lorenzetto",
+    "papel": "Instrutor desde 2003",
+    "resumo": "Biólogo com mestrado em Áreas Naturais Protegidas, em Madri. Pratica montanhismo desde 1993 e já escalou nos Andes, nos Alpes, nos Pirineus e no Atlas. Voluntário do COSMO.",
+    "ordem": 2,
+    "foto": "../assets/equipe/alexandre-lorenzetto.jpg"
+  },
+  {
+    "id": "amarildo-santos",
+    "nome": "Amarildo José Domingues dos Santos",
+    "papel": "Instrutor desde 2004",
+    "resumo": "Sargento formado pela Academia Policial Militar do Guatupê. Atua nas capacitações em ambiente vertical e nas aulas de orientação e navegação terrestre.",
+    "ordem": 3
+  },
+  {
+    "id": "claudio-maia",
+    "nome": "Claudio André Jara Maia",
+    "papel": "Instrutor de atividades verticais",
+    "resumo": "Escala desde 1995 e trabalha com altura, resgate e espaços confinados desde 1997. Certificado em acesso por cordas nível 2 pela ABENDI.",
+    "ordem": 4,
+    "foto": "../assets/equipe/claudio-maia.jpg"
+  },
+  {
+    "id": "tiago-nunes",
+    "nome": "Tiago Nunes",
+    "papel": "Condutor e instrutor",
+    "resumo": "Geógrafo, guia de turismo regional do Paraná e técnico de segurança do trabalho. Escala desde 1996 e é certificado em acesso por cordas nível 1 pela ABENDI.",
+    "ordem": 5
+  },
+  {
+    "id": "tulio-cesar",
+    "nome": "Túlio César",
+    "papel": "Equipe técnica",
+    "resumo": "Licenciado em História, estuda a Serra do Mar como patrimônio cultural do Paraná. No montanhismo desde 1995 e membro do COSMO desde 2011.",
+    "ordem": 6,
+    "foto": "../assets/equipe/tulio-cesar.jpg"
+  }
+]

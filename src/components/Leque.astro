@@ -1,0 +1,72 @@
+---
+/** Faixa de cartões que anda com as setas ou com o dedo. */
+import type { CollectionEntry } from 'astro:content';
+import CartaoAtividade from './CartaoAtividade.astro';
+interface Props { itens: CollectionEntry<'atividades'>[]; rotulo: string }
+const { itens, rotulo } = Astro.props;
+---
+
+<div class="leque" role="group" aria-label={rotulo}>
+  <button type="button" class="vai volta" data-passo="-1" aria-label="Opções anteriores" aria-disabled="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+  <ul>{itens.map((item) => <li><CartaoAtividade item={item} /></li>)}</ul>
+  <button type="button" class="vai segue" data-passo="1" aria-label="Próximas opções" aria-disabled="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+  <span class="so-leitor" role="status"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.leque').forEach((leque) => {
+    const ul = leque.querySelector('ul')!;
+    const [volta, segue] = leque.querySelectorAll<HTMLElement>('.vai');
+    const aviso = leque.querySelector('[role=status]')!;
+    const itens = [...ul.children] as HTMLElement[];
+    const total = itens.length;
+    const passo = () => (total > 1 ? itens[1].offsetLeft - itens[0].offsetLeft : ul.clientWidth) || 1;
+    const cabem = () => Math.max(1, Math.round(ul.clientWidth / passo()));
+    let alvo = 0;
+    let espera = 0;
+    let pedido = false;
+    const marca = () => {
+      const ultimo = Math.max(0, total - cabem());
+      alvo = Math.max(0, Math.min(alvo, ultimo));
+      volta.setAttribute('aria-disabled', String(alvo <= 0));
+      segue.setAttribute('aria-disabled', String(alvo >= ultimo));
+    };
+    ul.addEventListener('scroll', () => {
+      clearTimeout(espera);
+      espera = window.setTimeout(() => {
+        alvo = Math.round(ul.scrollLeft / passo());
+        marca();
+        if (!pedido) return;
+        pedido = false;
+        const n = cabem();
+        aviso.textContent = n > 1 ? `Opções ${alvo + 1} a ${Math.min(total, alvo + n)} de ${total}` : `Opção ${alvo + 1} de ${total}`;
+      }, 120);
+    }, { passive: true });
+    leque.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('.vai');
+      if (!b || b.getAttribute('aria-disabled') === 'true') return;
+      alvo += Number(b.dataset.passo) * cabem();
+      marca();
+      pedido = true;
+      ul.scrollTo({ left: alvo * passo(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+    new ResizeObserver(() => { ul.scrollTo({ left: alvo * passo(), behavior: 'instant' }); marca(); }).observe(ul);
+  });
+</script>
+
+<style>
+  .leque { position: relative; container-type: inline-size; }
+  ul, .vai { --n: 1; } /* cartões por vez */
+  ul { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--n) - 1) * 22px) / var(--n)); gap: 22px; margin: -6px; padding: 6px; scroll-padding-inline: 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  ul::-webkit-scrollbar { display: none; }
+  li { scroll-snap-align: start; }
+  .vai { position: absolute; z-index: 1; top: calc((100cqw - (var(--n) - 1) * 22px) / var(--n) / 3); translate: 0 -50%; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--sol); color: var(--noite); cursor: pointer; box-shadow: 0 1px 6px rgb(12 58 51 / 0.35); }
+  .volta { left: -12px; }
+  .segue { right: -12px; }
+  .vai:hover { background: #ffd95e; }
+  .vai[aria-disabled='true'] { background: #e3ebe7; color: #8b9a94; box-shadow: 0 0 0 2px #fff; cursor: default; }
+  @container (min-width: 622px) { ul, .vai { --n: 2; } }
+  @container (min-width: 944px) { ul, .vai { --n: 3; } }
+  /* No computador, 14 dos 48 px da seta ficam sobre o cartão da ponta */
+  @media (min-width: 1200px) { .vai { top: 50%; } .volta { left: -34px; } .segue { right: -34px; } }
+</style>

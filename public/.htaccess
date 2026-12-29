@@ -1,0 +1,85 @@
+# Publicação em Apache/LiteSpeed (Hostinger)
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://marumby.tur.br%{REQUEST_URI} [R=301,L]
+
+# Endereços do site antigo
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,NE,L]
+RewriteRule ^sobre\.html$ /sobre/ [R=301,NE,L]
+RewriteRule ^sobre-mapa\.html$ /sobre/ [R=301,NE,L]
+RewriteRule ^sobre-marumbi\.html$ /sobre/ [R=301,NE,L]
+RewriteRule ^so-historia\.html$ /sobre/#linha-do-tempo [R=301,NE,L]
+RewriteRule ^so-missao\.html$ /sobre/ [R=301,NE,L]
+RewriteRule ^so-politica\.html$ /sobre/#seguranca [R=301,NE,L]
+RewriteRule ^so-ambiental\.html$ /sobre/#conservacao [R=301,NE,L]
+RewriteRule ^so-equipe\.html$ /sobre/#equipe [R=301,NE,L]
+RewriteRule ^so-parceiros\.html$ /sobre/ [R=301,NE,L]
+RewriteRule ^so-usamos\.html$ /sobre/ [R=301,NE,L]
+RewriteRule ^so-apoiamos\.html$ /sobre/ [R=301,NE,L]
+RewriteRule ^programacao\.html$ /agenda/ [R=301,NE,L]
+RewriteRule ^galeria\.html$ /galeria/ [R=301,NE,L]
+RewriteRule ^contato\.html$ /contato/ [R=301,NE,L]
+RewriteRule ^av-segura\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^av-montanhismo\.html$ /atividades/iniciacao-ao-montanhismo/ [R=301,NE,L]
+RewriteRule ^av-montanhismo-iniciacao\.html$ /atividades/iniciacao-ao-montanhismo/ [R=301,NE,L]
+RewriteRule ^av-montanhismo-dia\.html$ /atividades/dia-de-montanha/ [R=301,NE,L]
+RewriteRule ^av-montanhismo-excursionismo\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^av-montanhismo-iguacu\.html$ /atividades/dia-de-montanha/ [R=301,NE,L]
+RewriteRule ^av-montanhismo-serra\.html$ /atividades/dia-de-montanha/ [R=301,NE,L]
+RewriteRule ^av-esc-rocha\.html$ /atividades/escalada-em-rocha-basico/ [R=301,NE,L]
+RewriteRule ^av-esc-rocha-basico\.html$ /atividades/escalada-em-rocha-basico/ [R=301,NE,L]
+RewriteRule ^av-esc-rocha-aperf\.html$ /atividades/aperfeicoamento-em-escalada/ [R=301,NE,L]
+RewriteRule ^av-esc-rocha-paare\.html$ /atividades/paare-autorresgate-em-escalada/ [R=301,NE,L]
+RewriteRule ^av-esc-rocha-dia\.html$ /atividades/dia-de-escalada/ [R=301,NE,L]
+RewriteRule ^av-esc-gelo\.html$ /atividades/glaciar-e-escalada-em-gelo/ [R=301,NE,L]
+RewriteRule ^av-esc-gelo-desl\.html$ /atividades/glaciar-e-escalada-em-gelo/ [R=301,NE,L]
+RewriteRule ^av-condutores\.html$ /atividades/?perfil=condutor [R=301,NE,L]
+RewriteRule ^av-conducao-grupos-natureza\.html$ /atividades/conducao-de-grupos-na-natureza/ [R=301,NE,L]
+RewriteRule ^av-conducao-tecnica\.html$ /atividades/tecnicas-verticais-para-condutores/ [R=301,NE,L]
+RewriteRule ^av-socorro\.html$ /atividades/primeiros-socorros-em-ambientes-naturais/ [R=301,NE,L]
+RewriteRule ^av-socorro-mais\.html$ /atividades/primeiros-socorros-em-ambientes-naturais/ [R=301,NE,L]
+RewriteRule ^av-busca-resgate\.html$ /atividades/busca-e-resgate-em-ambientes-naturais/ [R=301,NE,L]
+RewriteRule ^av-busca-resgate-naturais\.html$ /atividades/busca-e-resgate-em-ambientes-naturais/ [R=301,NE,L]
+RewriteRule ^av-busca-resgate-verticais\.html$ /atividades/resgate-vertical-em-areas-naturais/ [R=301,NE,L]
+RewriteRule ^av-canionismo\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^av-canionismo-iniciacao\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^av-consultoria\.html$ /consultoria/ [R=301,NE,L]
+RewriteRule ^av-palestras\.html$ /atividades/palestras/ [R=301,NE,L]
+RewriteRule ^av-clientes\.html$ /consultoria/ [R=301,NE,L]
+RewriteRule ^av-clientes-flyer\.html$ /consultoria/ [R=301,NE,L]
+RewriteRule ^av-dicasutil\.html$ /blog/ [R=301,NE,L]
+RewriteRule ^av-leituras\.html$ /blog/ [R=301,NE,L]
+RewriteRule ^av-leituras-o-chamado\.html$ /blog/ [R=301,NE,L]
+RewriteRule ^av-leituras-pico-tucum\.html$ /blog/ [R=301,NE,L]
+RewriteRule ^tr-seguro\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^tr-seguro-naturais\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^tr-seguro-paara\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^tr-seguro-resgate\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^tr-resgate-vertical\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^tr-resgate-oficinas\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^tr-seguro-urbano\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^tr-seguro-movimentacao\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^tr-seguro-oficina\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^tr-seguro-cordas\.html$ /atividades/ [R=301,NE,L]
+RewriteRule ^tr-consultoria\.html$ /consultoria/ [R=301,NE,L]
+RewriteRule ^tr-clientes\.html$ /consultoria/ [R=301,NE,L]
+RewriteRule ^tr-dicasutil\.html$ /atividades/ [R=301,NE,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+# Arquivos em /_astro têm nome com hash e nunca mudam
+<If "%{REQUEST_URI} =~ m#^/_astro/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+</IfModule>

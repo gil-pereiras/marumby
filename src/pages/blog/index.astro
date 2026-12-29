@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { textosPublicados } from '../../lib/conteudo';
+import Trilha from '../../components/Trilha.astro';
+import Base from '../../layouts/Base.astro';
+import { minutos } from '../../lib/site';
+const posts = await textosPublicados();
+const [primeiro, ...resto] = posts;
+const docs = 'https://marumby.tur.br/_docs';
+const biblioteca = [
+  ['Guia de Escaladas do Pico Tucum', 'Guia digital de um setor aberto com conduta consciente.', `${docs}/livros/pdf/guia-de-escaladas-do-pico-tucum-pr-1ed-2019.pdf`, 'PDF, 10 MB'],
+  ['O Chamado da Montanha, parte 1', 'Seis personagens paranaenses e suas relações com as montanhas, por Letícia Toledo.', `${docs}/livros/pdf/o-chamado-da-montanha-parte-i.pdf`, 'PDF, 35 MB'],
+  ['O Chamado da Montanha, parte 2', 'Continuação do livro, com fotos e vídeos.', `${docs}/livros/pdf/o-chamado-da-montanha-parte-ii.pdf`, 'PDF, 22 MB'],
+  ['Lo Mejor del Fitz, 2008', 'Relato da expedição à Patagônia.', `${docs}/Relato-Fitz-2008.pdf`, 'PDF, 0,2 MB'],
+  ['Lo Mejor del Fitz II, 2012', 'Relato da volta ao Fitz Roy.', `${docs}/Relato-Fitz-2012.pdf`, 'PDF, 0,8 MB'],
+  ['Código de Conduta da ABETA', 'Referência para a prática segura e consciente do turismo de aventura.', `${docs}/CodCondABETA.pdf`, 'PDF, 0,1 MB'],
+];
+---
+
+<Base titulo="Blog" descricao="Textos sobre montanhismo, conduta consciente e expedições, e uma biblioteca com guias e relatos para baixar.">
+  <header class="topo sol"><div class="miolo"><Trilha aqui="Blog" /><h1>Blog</h1><p class="lide">Textos, relatos e guias de quem vive a montanha.</p></div></header>
+  <section class="faixa"><div class="miolo">
+    {primeiro && (
+      <a class="primeiro" href={`/blog/${primeiro.id}/`}>
+        <Image src={primeiro.data.foto} alt={primeiro.data.fotoAlt} width={900} loading="eager" sizes="(max-width: 800px) 92vw, 640px" />
+        <div><span>{primeiro.data.categoria} [{minutos(primeiro.body)}&nbsp;min]</span><h2>{primeiro.data.titulo}</h2><p class="lide">{primeiro.data.resumo}</p></div>
+      </a>
+    )}
+    <ul class="grade">
+      {resto.map((p) => <li><a href={`/blog/${p.id}/`}><Image src={p.data.foto} alt="" width={600} sizes="(max-width: 700px) 92vw, 600px" /><span>{p.data.categoria} [{minutos(p.body)}&nbsp;min]</span><h3>{p.data.titulo}</h3><p>{p.data.resumo}</p></a></li>)}
+    </ul>
+  </div></section>
+  <section class="faixa bruma"><div class="miolo biblioteca">
+    <div><h2>Biblioteca</h2><p>Leituras gratuitas que recomendamos.</p></div>
+    <ul>{biblioteca.map(([t, x, l, m]) => <li><a href={l} target="_blank" rel="noopener"><h3>{t}</h3><p>{x}</p><span>{m}</span></a></li>)}</ul>
+  </div></section>
+</Base>
+
+<style>
+  a { text-decoration: none; } a:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 2px; }
+  span { color: var(--mata); font-weight: 700; }
+  .primeiro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px 56px; align-items: center; } .primeiro div { display: grid; gap: 14px; }
+  .primeiro :global(img) { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 32px; margin-top: 56px; } .grade a { display: grid; gap: 8px; }
+  .grade :global(img) { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; margin-bottom: 8px; }
+  .biblioteca { display: grid; grid-template-columns: 1fr 2fr; gap: 28px 72px; }
+  .biblioteca li a { display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; padding: 18px 0; border-top: 1px solid var(--linha); } .biblioteca li p { grid-row: 2; } .biblioteca li span { grid-column: 2; grid-row: 1; }
+  @media (max-width: 800px) { .primeiro, .biblioteca { grid-template-columns: 1fr; } }
+</style>

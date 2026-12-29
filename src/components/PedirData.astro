@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '../lib/site';
+interface Props { atividade?: string }
+const { atividade } = Astro.props;
+const lista = (await getCollection('atividades')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+
+<form class="pedir" data-fone={site.whatsapp}>
+  <label class="campo larga">Atividade
+    <select id="pd-atividade" name="atividade">
+      {lista.map((a) => <option selected={a.id === atividade}>{a.data.titulo}</option>)}
+    </select>
+  </label>
+  <label class="campo">Mês de preferência
+    <select id="pd-mes" name="mes"><option>Tenho flexibilidade</option></select>
+  </label>
+  <label class="campo">Quantas pessoas
+    <input id="pd-pessoas" name="pessoas" type="number" min="1" max="60" value="1" inputmode="numeric" required />
+  </label>
+  <label class="campo larga">Seu nome
+    <input id="pd-nome" name="nome" autocomplete="name" required />
+  </label>
+  <button class="botao" type="submit">Peça pelo WhatsApp</button>
+  <p>O pedido abre no seu WhatsApp para você conferir e enviar. Nada fica guardado no site.</p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.pedir').forEach((form) => {
+    const mes = form.elements.namedItem('mes') as HTMLSelectElement;
+    const base = new Date();
+    for (let i = 0; i < 12; i++) {
+      const m = new Date(base.getFullYear(), base.getMonth() + i, 1);
+      mes.add(new Option(m.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })));
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const n = Number(d.get('pessoas'));
+      const quando = mes.selectedIndex === 0 ? 'Tenho flexibilidade de datas' : `Preferência: ${d.get('mes')}`;
+      const texto = `Olá! Sou ${d.get('nome')} e tenho interesse em ${d.get('atividade')}, para ${n} ${n === 1 ? 'pessoa' : 'pessoas'}. ${quando}.`;
+      location.href = `https://wa.me/${form.dataset.fone}?text=${encodeURIComponent(texto)}`;
+    });
+  });
+</script>
+
+<style>
+  .pedir { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .larga, .pedir p { grid-column: 1 / -1; }
+  .botao { grid-column: 1 / -1; justify-self: start; }
+  p { font-size: 1rem; }
+  @media (max-width: 480px) { .pedir { grid-template-columns: 1fr; } .botao { justify-self: stretch; } }
+</style>
